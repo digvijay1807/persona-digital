@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persona Digital — Bespoke Web Studio &amp; Growth Partner | Pune</title>
+  <meta name="description" content="Websites that feel like a person, not a template. Custom personal portfolios, conversion-focused business websites, and dedicated monthly growth plans in Pune, India." />
+
+  <!-- Google Fonts: DM Serif Display, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Theme Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141418',
+            slateCard: '#1E2025',
+            alabaster: '#F5F4F0',
+            alabasterCard: '#ECEAE3',
+            gold: '#D4AF37',
+            goldLight: '#E5C65C',
+            studioWhite: '#FAF9F6',
+          },
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+            eyebrow: '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0D;
+      color: #FAF9F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial noise grain overlay */
+    .grain-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Navigation underline animation */
+    .nav-link {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 1.5px;
+      background-color: #D4AF37;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Browser frame lift on hover */
+    .project-card:hover .browser-mockup {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    /* Smooth tab entrance */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FAQ chevron */
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+    .faq-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A32;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-serif text-xl sm:text-2xl tracking-tight text-studioWhite">
+          Persona <span class="text-white/75 italic">Digital</span>
+        </span>
+      </a>
+
+      <!-- Center Section Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-white/75">
+        <a href="#work" class="nav-link hover:text-studioWhite">Selected Work</a>
+        <a href="#process" class="nav-link hover:text-studioWhite">Process</a>
+        <a href="#pricing" class="nav-link hover:text-studioWhite">Pricing &amp; Retainers</a>
+        <a href="#brief-builder" class="nav-link hover:text-studioWhite">Project Brief</a>
+      </nav>
+
+      <!-- Right CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#brief-builder"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold hover:bg-goldLight transition-all duration-300 shadow-md shadow-gold/10"
+        >
+          <span>Start a Project</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-5 space-y-3">
+      <a href="#work" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">Selected Work</a>
+      <a href="#process" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">Process</a>
+      <a href="#pricing" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">Pricing &amp; Retainers</a>
+      <a href="#brief-builder" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">30-Sec Project Brief</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION + FULL-CANVAS 3D-SHADED "LITTLE HEROES" CREW
+  ====================================================================== -->
+  <section id="home" class="relative bg-obsidian grain-overlay pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-white/10 overflow-hidden select-none">
+    <!-- Subtle ambient gold glow -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-32 left-1/3 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-gold/10 blur-[135px]"></div>
+    </div>
+
+    <!-- FULL-HERO 60FPS HTML5 CANVAS FOR FREE-ROAMING 3D-SHADED BUILDERS & TOWER CRANE -->
+    <canvas
+      id="heroCrewCanvas"
+      class="pointer-events-none absolute inset-0 w-full h-full z-20"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- GLASSMORPHISM SPEECH BUBBLE (Tracks hovered/clicked builder) -->
+    <div
+      id="crewGlassBubble"
+      class="pointer-events-none hidden absolute z-30 -translate-x-1/2 -translate-y-full px-3.5 py-1.5 rounded-full bg-charcoal/90 backdrop-blur-md border border-gold/60 text-studioWhite text-[11px] sm:text-xs font-mono shadow-xl shadow-black/50 flex items-center gap-2 whitespace-nowrap transition-opacity duration-200"
+    >
+      <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+      <span id="crewGlassBubbleText">Polishing mobile 60fps...</span>
+    </div>
+
+    <!-- HERO CONTENT CONTAINER -->
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Top Control Strip: Crew Active / Pause Toggle Pill -->
+      <div class="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03]">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+          <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-eyebrow uppercase text-white/80">
+            WEB STUDIO &amp; GROWTH PARTNER &bull; PUNE, INDIA
+          </span>
+        </div>
+
+        <!-- <button
+          type="button"
+          id="toggleCrewBtn"
+          onclick="toggleCrewPause(event)"
+          class="relative z-30 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-charcoal/85 backdrop-blur-md font-mono text-[11px] font-medium text-white/80 hover:text-gold hover:border-gold/50 transition cursor-pointer shadow-md"
+          title="Pause or resume the 3D workshop crew"
+        >
+          <span id="crewStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="crewStatusLabel">Crew Active</span>
+        </button> -->
+      </div>
+
+      <!-- Main 12-Column Hero Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left 7 Columns: Editorial Headline & CTAs -->
+        <div class="lg:col-span-7">
+          <h1 id="heroHeadline" class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.07] tracking-editorial text-studioWhite mb-6">
+            Websites that feel like a <span id="heroPersonWord" class="italic text-gold">person</span>, not a template.
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl font-normal mb-9">
+            We design, launch, and continuously evolve high-craft personal portfolios and conversion-focused business websites—so you can focus on running your business while our crew keeps your site sharp every week.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div id="heroCtaGroup" class="relative z-30 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              id="primaryHeroCta"
+              href="#brief-builder"
+              class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-gold text-obsidian font-semibold text-sm sm:text-base hover:bg-goldLight transition-all duration-300 shadow-lg shadow-gold/15"
+            >
+              <span>Start Your Website</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a
+              href="#pricing"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-white/20 bg-white/[0.02] text-studioWhite font-medium text-sm sm:text-base hover:border-white/50 hover:bg-white/[0.05] transition-all duration-300"
+            >
+              <span>Builds &amp; Monthly Plans</span>
+              <span class="text-gold text-xs font-semibold">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Subtle Interactive Hint -->
+          <p class="mt-6 font-mono text-[11px] text-white/45 flex items-center gap-2">
+            <span class="text-gold">&#10022;</span>
+            <span>Tip: Click anywhere on the dark hero backdrop to drop a gold idea block for the crew.</span>
+          </p>
+        </div>
+
+        <!-- Right 5 Columns: LIVE STUDIO WORKSHOP Card (Crane mounted on top-right corner via Canvas!) -->
+        <div class="lg:col-span-5 mt-4 lg:mt-0">
+          <div id="liveWorkshopCard" class="relative rounded-3xl border border-white/15 bg-charcoal/90 backdrop-blur-sm p-6 sm:p-7 shadow-2xl">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                <span class="font-mono text-xs font-semibold tracking-wider uppercase text-white/85">Live Studio Workshop</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Accepting Dec 2026 Projects
+              </span>
+            </div>
+
+            <!-- Studio Proof Metrics -->
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs text-white/55">One-Time Launches</p>
+                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">3 – 10 Day Sprints</p>
+                </div>
+                <span class="font-mono px-3 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold whitespace-nowrap">
+                  From ₹7,999
+                </span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs text-white/55">Monthly Care &amp; Growth</p>
+                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">Weekly Updates &amp; Edits</p>
+                </div>
+                <span class="font-mono px-3 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold text-right leading-tight">
+                  ₹4,999 – ₹21,999/mo
+                </span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs text-white/55">Infrastructure &amp; Speed</p>
+                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">₹0 Hosting Retainers</p>
+                </div>
+                <span class="font-mono px-3 py-1 rounded-full bg-white/10 text-white/80 text-xs font-medium whitespace-nowrap">
+                  Cloudflare / Firebase
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0)
+  ====================================================================== -->
+  <section id="work" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-obsidian/60 block mb-3">
+            Selected Work
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl tracking-editorial text-obsidian">
+            Real client builds, live on the web.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-obsidian/70 max-w-md leading-relaxed">
+          Every project is custom-coded around the person or company behind it—never squeezed into an off-the-shelf template.
+        </p>
+      </div>
+
+      <!-- 2-Column Case Study Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+
+        <!-- PROJECT 1: SOHAM AKHADE -->
+        <article class="project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-obsidian/5">
+          <div>
+            <!-- Browser Mockup -->
+            <div class="browser-mockup rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 transition-all duration-300">
+              <div class="px-4 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold/75"></span>
+                </div>
+                <span class="text-[11px] font-mono text-white/55 truncate max-w-[190px] sm:max-w-none">
+                  sohamakhade-portfolio.pages.dev
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 bg-gradient-to-br from-[#121216] via-[#0B0B0D] to-[#171510]">
+                <div class="flex items-center gap-2 mb-4">
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('soham', 'visual', this)"
+                    class="soham-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
+                  >
+                    Visual Preview
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('soham', 'highlights', this)"
+                    class="soham-tab px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/75 hover:text-white transition cursor-pointer"
+                  >
+                    Architecture &amp; Stack
+                  </button>
+                </div>
+
+                <div id="soham-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] tracking-widest uppercase text-gold font-semibold">Digital Marketing Executive</span>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/75">Scroll-Linked</span>
+                  </div>
+                  <div class="my-3">
+                    <p class="font-serif text-2xl sm:text-3xl text-studioWhite leading-tight">Soham Akhade</p>
+                    <p class="text-xs text-white/60 mt-1">Scroll-Linked Frame Playback &bull; DM Serif Display &bull; Interactive WhatsApp CTA</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono text-[11px] text-white/60">
+                    <span>React + Vite + Tailwind</span>
+                    <span class="text-gold">Case Study Modals &rarr;</span>
+                  </div>
+                </div>
+
+                <div id="soham-highlights" class="hidden fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] space-y-2.5 text-xs text-white/80">
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">01.</span>
+                    <span><strong>Scroll-Linked Frame Playback:</strong> Smooth motion choreography paired with DM Serif Display editorial typography.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">02.</span>
+                    <span><strong>Interactive WhatsApp CTA:</strong> Instant lead conversion directly from campaign case-study modals.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">03.</span>
+                    <span><strong>Cloudflare Edge Hosting:</strong> Sub-second global delivery with zero recurring server costs.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
+              Personal Portfolio &bull; Signature Interactive
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-3">
+              Soham Akhade — Digital Marketing Executive
+            </h3>
+            <p class="text-sm sm:text-base text-obsidian/70 leading-relaxed mb-6">
+              Built with scroll-linked frame playback, DM Serif Display editorial typography, and an interactive WhatsApp CTA—engineered to turn profile visitors into booked client calls.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-6 font-mono">
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Scroll-Linked Playback</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">DM Serif Display</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">WhatsApp CTA</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Cloudflare Pages</span>
+            </div>
+
+            <a
+              href="https://sohamakhade-portfolio.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-obsidian text-studioWhite text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
+            >
+              <span>Visit Live Site &#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: JAYDEEP ELEVATORS -->
+        <article class="project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-obsidian/5">
+          <div>
+            <!-- Browser Mockup -->
+            <div class="browser-mockup rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 transition-all duration-300">
+              <div class="px-4 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold/75"></span>
+                </div>
+                <span class="text-[11px] font-mono text-white/55 truncate max-w-[190px] sm:max-w-none">
+                  jaydeep-elevators.web.app
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 bg-gradient-to-br from-[#141619] via-[#0B0B0D] to-[#161412]">
+                <div class="flex items-center gap-2 mb-4">
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('jaydeep', 'visual', this)"
+                    class="jaydeep-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
+                  >
+                    Visual Preview
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('jaydeep', 'highlights', this)"
+                    class="jaydeep-tab px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/75 hover:text-white transition cursor-pointer"
+                  >
+                    Architecture &amp; Stack
+                  </button>
+                </div>
+
+                <div id="jaydeep-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] tracking-widest uppercase text-gold font-semibold">24-Year Legacy Engineering</span>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/75">Mobile-First</span>
+                  </div>
+                  <div class="my-3">
+                    <p class="font-serif text-2xl sm:text-3xl text-studioWhite leading-tight">Jaydeep Elevators</p>
+                    <p class="text-xs text-white/60 mt-1">24-Year Legacy Engineering Showcase &bull; Direct Inquiry Lead Capture</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono text-[11px] text-white/60">
+                    <span>Google Search Console Indexed</span>
+                    <span class="text-gold">Firebase Hosting &rarr;</span>
+                  </div>
+                </div>
+
+                <div id="jaydeep-highlights" class="hidden fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] space-y-2.5 text-xs text-white/80">
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">01.</span>
+                    <span><strong>Mobile-First Conversion Architecture:</strong> Built for builders, societies, and industrial clients browsing on mobile.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">02.</span>
+                    <span><strong>Direct Inquiry Lead Capture:</strong> Instant quote &amp; AMC consultation routing via WhatsApp and structured forms.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-mono text-gold font-bold">03.</span>
+                    <span><strong>Google Search Console Indexed:</strong> Clean semantic markup and fast Core Web Vitals for local Pune search.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
+              Business Landing Page &bull; Growth Build
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-3">
+              Jaydeep Elevators — 24-Year Legacy Engineering Showcase
+            </h3>
+            <p class="text-sm sm:text-base text-obsidian/70 leading-relaxed mb-6">
+              A mobile-first conversion architecture showcasing 24 years of Pune vertical-mobility engineering, equipped with direct inquiry lead capture and Google Search Console indexing.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-6 font-mono">
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Mobile-First UX</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Direct Lead Capture</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Search Console Indexed</span>
+              <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Firebase Hosting</span>
+            </div>
+
+            <a
+              href="https://jaydeep-elevators.web.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-obsidian text-studioWhite text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
+            >
+              <span>Visit Live Site &#8599;</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 3-STEP PROCESS SECTION (DARK OBSIDIAN)
+  ====================================================================== -->
+  <section id="process" class="bg-obsidian text-studioWhite py-20 sm:py-28 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-gold block mb-3">
+          How We Work
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-editorial text-studioWhite">
+          From raw notes to live URL—and weekly evolution.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+        <!-- Step 01 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="font-mono text-3xl font-semibold text-gold block mb-4">01</span>
+          <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Discovery &amp; Brief</h3>
+          <p class="text-sm text-white/70 leading-relaxed">
+            A focused 15-minute conversation and simple intake checklist. Share your rough notes, photos, and goals—we structure the positioning and copy.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="font-mono text-3xl font-semibold text-gold block mb-4">02</span>
+          <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Custom Craft &amp; Build</h3>
+          <p class="text-sm text-white/70 leading-relaxed">
+            We hand-craft bespoke typography, responsive layouts, and smooth interactions in clean code—delivering a live preview link within days.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="font-mono text-3xl font-semibold text-gold block mb-4">03</span>
+          <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Live Launch &amp; Weekly Evolution</h3>
+          <p class="text-sm text-white/70 leading-relaxed">
+            Custom domain setup, SSL, and Google Search Console indexing—backed by optional monthly retainers for weekly edits, campaigns, and new pages.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PRICING & RETAINERS SECTION (WARM ALABASTER #F5F4F0)
+  ====================================================================== -->
+  <section id="pricing" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header & Currency Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-obsidian/60 block mb-3">
+            Pricing &amp; Retainers
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl tracking-editorial text-obsidian mb-3">
+            One-Time Builds &amp; Monthly Care Plans.
+          </h2>
+          <p class="text-sm sm:text-base text-obsidian/70 max-w-xl leading-relaxed">
+            Launch once with zero mandatory retainers—or keep our crew on standby every week for continuous updates, new sections, and priority support.
+          </p>
+        </div>
+
+        <!-- Currency Switch: INR ₹ vs USD $ -->
+        <div class="inline-flex items-center p-1.5 rounded-full bg-studioWhite border border-obsidian/15 self-start lg:self-auto shadow-sm">
+          <button
+            type="button"
+            id="btnINR"
+            onclick="setCurrency('INR')"
+            class="font-mono px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-studioWhite transition-all duration-200 cursor-pointer"
+          >
+            INR (&#8377;)
+          </button>
+          <button
+            type="button"
+            id="btnUSD"
+            onclick="setCurrency('USD')"
+            class="font-mono px-4 py-2 rounded-full text-xs font-semibold text-obsidian/65 hover:text-obsidian transition-all duration-200 cursor-pointer"
+          >
+            USD ($)
+          </button>
+        </div>
+      </div>
+
+      <!-- Billing Mode Switcher: One-Time Builds vs Monthly Care & Growth Plans -->
+      <div class="mb-12">
+        <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl sm:rounded-full bg-studioWhite border border-obsidian/15 shadow-sm">
+          <button
+            type="button"
+            id="tabOneTime"
+            onclick="switchPricingTab('onetime')"
+            class="px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-studioWhite transition-all duration-200 cursor-pointer"
+          >
+            One-Time Builds
+          </button>
+          <button
+            type="button"
+            id="tabMonthly"
+            onclick="switchPricingTab('monthly')"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-obsidian/70 hover:text-obsidian transition-all duration-200 cursor-pointer"
+          >
+            <span>Monthly Care &amp; Growth Plans</span>
+            <span class="font-mono px-2 py-0.5 rounded-full bg-gold/25 text-obsidian text-[10px] font-bold uppercase tracking-wider">Weekly</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           TAB A: ONE-TIME BUILDS (3 CARDS)
+      ================================================================== -->
+      <div id="pricingPanelOneTime" class="fade-in grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch">
+
+        <!-- CARD 1: STARTER PRESENCE -->
+        <div class="rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Quick Launch</p>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-alabaster text-obsidian/75">3–5 Days</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-4">Starter Presence</h3>
+            <div class="flex items-baseline gap-2 mb-5">
+              <span class="price-display font-mono text-3xl sm:text-4xl font-semibold text-obsidian" data-inr="₹7,999" data-usd="$120">
+                ₹7,999
+              </span>
+              <span class="font-mono text-xs text-obsidian/50">one-time</span>
+            </div>
+            <p class="text-sm text-obsidian/70 mb-6 leading-relaxed">
+              Single-page custom portfolio or profile engineered for clean mobile readability and instant WhatsApp inquiries.
+            </p>
+            <ul class="space-y-3 text-sm text-obsidian/85 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Single-page custom portfolio or profile</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Mobile-first layout</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>WhatsApp integration</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Cloudflare/Firebase deployment</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPlan('Starter Presence', '₹7,999 ($120)', 'Within 3–5 Days')"
+            class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+          >
+            Select Plan
+          </button>
+        </div>
+
+        <!-- CARD 2: BUSINESS GROWTH LANDING PAGE (MOST POPULAR) -->
+        <div class="relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-8 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
+          <div class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
+            Most Popular
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold">Conversion Build</p>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold">5–7 Days</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-studioWhite mb-4">Business Growth Landing Page</h3>
+            <div class="flex items-baseline gap-2 mb-5">
+              <span class="price-display font-mono text-3xl sm:text-4xl font-semibold text-studioWhite" data-inr="₹14,999" data-usd="$220">
+                ₹14,999
+              </span>
+              <span class="font-mono text-xs text-white/55">one-time</span>
+            </div>
+            <p class="text-sm text-white/75 mb-6 leading-relaxed">
+              Conversion-focused multi-section business site (like Jaydeep Elevators) designed to build trust and capture leads.
+            </p>
+            <ul class="space-y-3 text-sm text-white/90 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Conversion-focused multi-section business site</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Custom copy polish</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Lead capture</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Google Search Console setup</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPlan('Business Growth Landing Page', '₹14,999 ($220)', 'Within 1–2 Weeks')"
+            class="w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
+          >
+            Select Plan
+          </button>
+        </div>
+
+        <!-- CARD 3: SIGNATURE INTERACTIVE PORTFOLIO -->
+        <div class="rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Flagship Craft</p>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-alabaster text-obsidian/75">7–10 Days</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-4">Signature Interactive Portfolio</h3>
+            <div class="flex items-baseline gap-2 mb-5">
+              <span class="price-display font-mono text-3xl sm:text-4xl font-semibold text-obsidian" data-inr="₹21,999" data-usd="$320">
+                ₹21,999
+              </span>
+              <span class="font-mono text-xs text-obsidian/50">one-time</span>
+            </div>
+            <p class="text-sm text-obsidian/70 mb-6 leading-relaxed">
+              Scroll-driven animations and bespoke art direction (like Soham Akhade) built for creators, marketers, and founders.
+            </p>
+            <ul class="space-y-3 text-sm text-obsidian/85 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Scroll-driven animations</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Custom interactive case-study modals</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Bespoke art direction</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                <span>Priority turnaround</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPlan('Signature Interactive Portfolio', '₹21,999 ($320)', 'Within 1–2 Weeks')"
+            class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+          >
+            Select Plan
+          </button>
+        </div>
+
+      </div>
+
+      <!-- =================================================================
+           TAB B: MONTHLY CARE & GROWTH PLANS (2 CARDS)
+      ================================================================== -->
+      <div id="pricingPanelMonthly" class="hidden fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+
+          <!-- MONTHLY CARD 1: ESSENTIAL CARE PLAN -->
+          <div class="rounded-3xl bg-studioWhite border border-obsidian/15 p-7 sm:p-9 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Steady Maintenance</p>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-alabaster text-obsidian/75">Weekly Edits</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-4">Essential Care Plan</h3>
+              <div class="flex items-baseline gap-2 mb-5">
+                <span class="price-display font-mono text-3xl sm:text-4xl font-semibold text-obsidian" data-inr="₹4,999/mo" data-usd="$75/mo">
+                  ₹4,999/mo
+                </span>
+              </div>
+              <p class="text-sm text-obsidian/70 mb-6 leading-relaxed">
+                Keep your website accurate, fast, and secure every week without hiring an in-house developer.
+              </p>
+              <ul class="space-y-3.5 text-sm text-obsidian/85 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Weekly text, photo &amp; offer updates</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Uptime &amp; SSL monitoring</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Speed checks</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Direct WhatsApp support</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectPlan('Essential Care Plan (Monthly)', '₹4,999/mo ($75/mo)', 'Starting This Week')"
+              class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+            >
+              Select Plan
+            </button>
+          </div>
+
+          <!-- MONTHLY CARD 2: DEDICATED GROWTH PARTNER (MOST POPULAR) -->
+          <div class="relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
+            <div class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
+              Most Popular
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold">Embedded Web Crew</p>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold">24–48 Hr Turnaround</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-studioWhite mb-4">Dedicated Growth Partner</h3>
+              <div class="flex items-baseline gap-2 mb-5">
+                <span class="price-display font-mono text-3xl sm:text-4xl font-semibold text-studioWhite" data-inr="₹21,999/mo" data-usd="$320/mo">
+                  ₹21,999/mo
+                </span>
+              </div>
+              <p class="text-sm text-white/75 mb-6 leading-relaxed">
+                Your dedicated design &amp; engineering partner—ship new landing pages, campaign banners, and weekly updates on demand.
+              </p>
+              <ul class="space-y-3.5 text-sm text-white/90 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span><strong>Unlimited queued requests</strong> (1 active task at a time, 24–48 hr turnaround)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>New landing pages &amp; sections</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Festival &amp; campaign banners</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Priority WhatsApp access</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-gold font-bold mt-0.5">&#10003;</span>
+                  <span>Pause or cancel anytime</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectPlan('Dedicated Growth Partner (Monthly)', '₹21,999/mo ($320/mo)', 'Starting This Week')"
+              class="w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
+            >
+              Select Plan
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER (DARK OBSIDIAN)
+  ====================================================================== -->
+  <section id="brief-builder" class="bg-obsidian text-studioWhite py-20 sm:py-28 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <!-- Brief Builder Card -->
+      <div class="rounded-3xl bg-charcoal/90 border border-white/12 p-7 sm:p-12 shadow-2xl">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-gold block mb-3">
+            30-Second Project Brief Builder
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl tracking-editorial text-studioWhite mb-3">
+            Ready to build or scale your site?
+          </h2>
+          <p class="text-sm sm:text-base text-white/70 leading-relaxed">
+            Pick a One-Time Build or Monthly Retainer, enter your details, and launch a formatted project brief directly to WhatsApp or copy it in one click.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Inputs (7 Columns) -->
+          <div class="lg:col-span-7 space-y-6">
+
+            <!-- 1. Selected Plan (Synced with Pricing Cards) -->
+            <div>
+              <label class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2.5">
+                1. Selected Plan (One-Time or Monthly)
+              </label>
+
+              <p class="font-mono text-[10px] uppercase tracking-wider text-white/45 mb-2">One-Time Builds</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+                <button
+                  type="button"
+                  data-plan="Starter Presence"
+                  onclick="setBriefPlan('Starter Presence', '₹7,999 ($120)', this)"
+                  class="brief-plan-btn px-3.5 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  <span class="block">Starter Presence</span>
+                  <span class="plan-sub font-mono text-[11px] text-white/55 font-normal">₹7,999 ($120)</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-plan="Business Growth Landing Page"
+                  onclick="setBriefPlan('Business Growth Landing Page', '₹14,999 ($220)', this)"
+                  class="brief-plan-btn px-3.5 py-3 rounded-xl border-2 border-gold bg-gold text-obsidian text-xs font-semibold text-left transition cursor-pointer"
+                >
+                  <span class="block">Business Growth</span>
+                  <span class="plan-sub font-mono text-[11px] text-obsidian/80 font-normal">₹14,999 ($220)</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-plan="Signature Interactive Portfolio"
+                  onclick="setBriefPlan('Signature Interactive Portfolio', '₹21,999 ($320)', this)"
+                  class="brief-plan-btn px-3.5 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  <span class="block">Signature Portfolio</span>
+                  <span class="plan-sub font-mono text-[11px] text-white/55 font-normal">₹21,999 ($320)</span>
+                </button>
+              </div>
+
+              <p class="font-mono text-[10px] uppercase tracking-wider text-white/45 mb-2">Monthly Care &amp; Growth Plans</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  data-plan="Essential Care Plan (Monthly)"
+                  onclick="setBriefPlan('Essential Care Plan (Monthly)', '₹4,999/mo ($75/mo)', this)"
+                  class="brief-plan-btn px-3.5 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  <span class="block">Essential Care Plan</span>
+                  <span class="plan-sub font-mono text-[11px] text-white/55 font-normal">₹4,999/mo ($75/mo)</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-plan="Dedicated Growth Partner (Monthly)"
+                  onclick="setBriefPlan('Dedicated Growth Partner (Monthly)', '₹21,999/mo ($320/mo)', this)"
+                  class="brief-plan-btn px-3.5 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  <span class="block">Dedicated Growth Partner</span>
+                  <span class="plan-sub font-mono text-[11px] text-white/55 font-normal">₹21,999/mo ($320/mo)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Client Name & Business / Role -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="briefName" class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2">
+                  2. Client Name
+                </label>
+                <input
+                  id="briefName"
+                  type="text"
+                  placeholder="e.g. Rohan Kulkarni"
+                  oninput="renderLiveBrief()"
+                  class="w-full px-4 py-3 rounded-xl border border-white/15 bg-obsidian text-studioWhite placeholder-white/35 text-sm focus:outline-none focus:border-gold transition"
+                />
+              </div>
+              <div>
+                <label for="briefBusiness" class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2">
+                  3. Business / Role
+                </label>
+                <input
+                  id="briefBusiness"
+                  type="text"
+                  placeholder="e.g. Kulkarni Architects, Pune"
+                  oninput="renderLiveBrief()"
+                  class="w-full px-4 py-3 rounded-xl border border-white/15 bg-obsidian text-studioWhite placeholder-white/35 text-sm focus:outline-none focus:border-gold transition"
+                />
+              </div>
+            </div>
+
+            <!-- 3. Timeline -->
+            <div>
+              <label class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2.5">
+                4. Timeline
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button
+                  type="button"
+                  data-time="Starting This Week"
+                  onclick="setBriefTimeline('Starting This Week', this)"
+                  class="brief-time-btn px-4 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  Starting This Week
+                </button>
+                <button
+                  type="button"
+                  data-time="Within 1–2 Weeks"
+                  onclick="setBriefTimeline('Within 1–2 Weeks', this)"
+                  class="brief-time-btn px-4 py-3 rounded-xl border-2 border-gold bg-gold text-obsidian text-xs font-semibold text-left transition cursor-pointer"
+                >
+                  Within 1–2 Weeks
+                </button>
+                <button
+                  type="button"
+                  data-time="This Month"
+                  onclick="setBriefTimeline('This Month', this)"
+                  class="brief-time-btn px-4 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer"
+                >
+                  This Month
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Project Notes -->
+            <div>
+              <label for="briefNotes" class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2">
+                5. Notes (Optional)
+              </label>
+              <textarea
+                id="briefNotes"
+                rows="2"
+                placeholder="e.g. Need a fresh site with WhatsApp quote capture and weekly updates..."
+                oninput="renderLiveBrief()"
+                class="w-full px-4 py-3 rounded-xl border border-white/15 bg-obsidian text-studioWhite placeholder-white/35 text-sm focus:outline-none focus:border-gold transition resize-none"
+              ></textarea>
+            </div>
+
+          </div>
+
+          <!-- Right Live Preview Box (5 Columns) -->
+          <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-gold">
+                  Live Message Preview
+                </span>
+                <span class="font-mono text-[10px] text-white/45">Auto-synced</span>
+              </div>
+
+              <div id="liveBriefBox" class="rounded-xl bg-charcoal border border-white/10 p-4 text-xs sm:text-sm text-white/85 leading-relaxed min-h-[165px]">
+                Hi Digvijay! I’d like to get started with the Business Growth Landing Page (₹14,999 ($220)) plan with Persona Digital. My target timeline is Within 1–2 Weeks. Let’s connect!
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <!-- WhatsApp CTA -->
+              <a
+                id="waBriefLink"
+                href="https://wa.me/919921161734?text=Hi%20Digvijay!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-gold text-obsidian font-semibold text-sm hover:bg-goldLight transition-all duration-300 shadow-lg shadow-gold/10"
+              >
+                <span>Send Brief via WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <!-- Copy Brief CTA -->
+              <button
+                type="button"
+                id="copyBriefBtn"
+                onclick="copyBriefText()"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full border border-white/20 text-studioWhite font-medium text-xs sm:text-sm hover:bg-white/10 transition-all duration-300 cursor-pointer"
+              >
+                <span>Copy Brief</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CLEAN FOOTER (PERSONA DIGITAL • PUNE, INDIA)
+  ====================================================================== -->
+  <footer class="bg-obsidian text-studioWhite py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <a href="#home" class="flex items-center gap-2.5 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>
+            <span class="font-serif text-2xl tracking-tight text-studioWhite">
+              Persona <span class="text-white/75 italic">Digital</span>
+            </span>
+          </a>
+          <p class="text-sm text-white/60">
+            Websites that feel like a person, not a template.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 sm:gap-8 text-sm">
+          <a href="#work" class="text-white/75 hover:text-gold transition">Selected Work</a>
+          <a href="#process" class="text-white/75 hover:text-gold transition">Process</a>
+          <a href="#pricing" class="text-white/75 hover:text-gold transition">Pricing &amp; Retainers</a>
+          <a href="mailto:hello@personadigi.com" class="font-mono text-xs text-white/75 hover:text-gold transition">hello@personadigi.com</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-white/50">
+        <p>Persona Digital (personadigi.com) &bull; Pune, India &bull; Founded by Digvijay Bhapkar</p>
+        <p>&copy; 2026 Persona Digital. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. JAVASCRIPT: 60FPS 3D-SHADED BUILDERS CANVAS, PRICING & BRIEF SYNC
+  ====================================================================== -->
+  <script>
+    // =====================================================================
+    // CONFIGURATION: Replace '919999999999' with Digvijay's real WhatsApp number
+    // (Country code + 10-digit number, no '+' or spaces)
+    // =====================================================================
+    const DIGVIJAY_WHATSAPP_NUMBER = '919921161734';
+
+    // =====================================================================
+    // 1. MOBILE NAVIGATION
+    // =====================================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    // =====================================================================
+    // 2. FREE-ROAMING 3D-SHADED "LITTLE HEROES" & TOWER CRANE (60FPS CANVAS)
+    // =====================================================================
+    (function initHeroCrewSimulation() {
+      const heroSection = document.getElementById('home');
+      const canvas = document.getElementById('heroCrewCanvas');
+      const ctx = canvas.getContext('2d');
+      const bubbleEl = document.getElementById('crewGlassBubble');
+      const bubbleTextEl = document.getElementById('crewGlassBubbleText');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let isPaused = false;
+      let lastTime = performance.now();
+      let hoveredBuilder = null;
+      let forcedBubbleBuilder = null;
+      let forcedBubbleTimer = null;
+
+      // Dynamic layout anchors measured from DOM elements
+      let anchors = {
+        personBox: { x: 260, y: 180, w: 150, h: 65 },
+        ctaBox: { x: 120, y: 420, w: 360, h: 56 },
+        cardBox: { x: 640, y: 120, w: 420, h: 370 }
+      };
+
+      // Physics particles (gold welding sparks) & dropped idea blocks
+      const sparks = [];
+      const ideaBlocks = [];
+
+      function updateDomAnchors() {
+        const heroRect = heroSection.getBoundingClientRect();
+        const personEl = document.getElementById('heroPersonWord');
+        const ctaEl = document.getElementById('heroCtaGroup');
+        const cardEl = document.getElementById('liveWorkshopCard');
+
+        if (personEl) {
+          const r = personEl.getBoundingClientRect();
+          anchors.personBox = {
+            x: r.left - heroRect.left,
+            y: r.top - heroRect.top,
+            w: r.width,
+            h: r.height
+          };
+        }
+        if (ctaEl) {
+          const r = ctaEl.getBoundingClientRect();
+          anchors.ctaBox = {
+            x: r.left - heroRect.left,
+            y: r.top - heroRect.top,
+            w: r.width,
+            h: r.height
+          };
+        }
+        if (cardEl) {
+          const r = cardEl.getBoundingClientRect();
+          anchors.cardBox = {
+            x: r.left - heroRect.left,
+            y: r.top - heroRect.top,
+            w: r.width,
+            h: r.height
+          };
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = heroSection.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateDomAnchors();
+      }
+
+      // Emit glowing gold welding sparks with gravity
+      function spawnSparks(x, y, count = 4, dirX = 0) {
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.9 + dirX * 0.35;
+          const speed = 35 + Math.random() * 85;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 15,
+            life: 0.45 + Math.random() * 0.45,
+            maxLife: 0.9,
+            size: 1.5 + Math.random() * 2.2
+          });
+        }
+      }
+
+      // Draw a 3D isometric gold-shaded cube
+      function drawIsometricGoldCube(x, y, size, label = '') {
+        const halfW = size * 0.88;
+        const quarterH = size * 0.46;
+        const depthH = size * 0.82;
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Soft ambient ground shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, depthH + 3, halfW * 0.95, quarterH * 0.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Top face (Bright brushed gold)
+        const topGrad = ctx.createLinearGradient(-halfW, -quarterH, halfW, quarterH);
+        topGrad.addColorStop(0, '#F3DA7B');
+        topGrad.addColorStop(1, '#D4AF37');
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -quarterH);
+        ctx.lineTo(halfW, 0);
+        ctx.lineTo(0, quarterH);
+        ctx.lineTo(-halfW, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Left face (Warm mid-gold)
+        const leftGrad = ctx.createLinearGradient(-halfW, 0, 0, depthH);
+        leftGrad.addColorStop(0, '#C79F28');
+        leftGrad.addColorStop(1, '#8C6D14');
+        ctx.fillStyle = leftGrad;
+        ctx.beginPath();
+        ctx.moveTo(-halfW, 0);
+        ctx.lineTo(0, quarterH);
+        ctx.lineTo(0, quarterH + depthH);
+        ctx.lineTo(-halfW, depthH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Right face (Deep shadow bronze-gold)
+        const rightGrad = ctx.createLinearGradient(0, quarterH, halfW, depthH);
+        rightGrad.addColorStop(0, '#9A7819');
+        rightGrad.addColorStop(1, '#58430A');
+        ctx.fillStyle = rightGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, quarterH);
+        ctx.lineTo(halfW, 0);
+        ctx.lineTo(halfW, depthH);
+        ctx.lineTo(0, quarterH + depthH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crisp specular edge highlight
+        ctx.strokeStyle = 'rgba(255, 245, 200, 0.55)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-halfW, 0);
+        ctx.lineTo(0, quarterH);
+        ctx.lineTo(halfW, 0);
+        ctx.moveTo(0, quarterH);
+        ctx.lineTo(0, quarterH + depthH);
+        ctx.stroke();
+
+        if (label) {
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#FAF9F6';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, 0, -quarterH - 7);
+        }
+
+        ctx.restore();
+      }
+
+      // Draw a 3D-shaded articulated miniature builder
+      function draw3DBuilder(b, time) {
+        const scale = b.scale || 1;
+        const walkPhase = b.isMoving ? time * 9.5 + b.phaseOffset : 0;
+        const bob = b.isMoving ? Math.abs(Math.sin(walkPhase)) * 3.2 : Math.sin(time * 3 + b.phaseOffset) * 1.1;
+        const legSwing = b.isMoving ? Math.sin(walkPhase) * 0.52 : 0;
+        const armSwing = b.isMoving ? -Math.sin(walkPhase) * 0.45 : 0;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+
+        // 1. Soft radial contact shadow on the hero surface
+        const shadowGrad = ctx.createRadialGradient(0, 2, 1, 0, 2, 20 * scale);
+        shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.65)');
+        shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 18 * scale, 6.5 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Apply facing direction and vertical walk bob
+        ctx.scale(b.facing * scale, scale);
+        ctx.translate(0, -bob);
+
+        // Helper for rounded capsule limb with 3D cylindrical shading
+        function drawCapsule(x1, y1, x2, y2, radius, colorLight, colorDark) {
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const angle = Math.atan2(dy, dx);
+          const len = Math.hypot(dx, dy);
+
+          ctx.save();
+          ctx.translate(x1, y1);
+          ctx.rotate(angle);
+          const grad = ctx.createLinearGradient(0, -radius, 0, radius);
+          grad.addColorStop(0, colorLight);
+          grad.addColorStop(1, colorDark);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(-radius * 0.4, -radius, len + radius * 0.8, radius * 2, radius);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Back Leg + Boot
+        ctx.save();
+        ctx.translate(-2, -16);
+        ctx.rotate(-legSwing);
+        drawCapsule(0, 0, 0, 12, 3.6, '#2D3039', '#121317');
+        // Boot
+        ctx.fillStyle = '#18191E';
+        ctx.beginPath();
+        ctx.roundRect(-3.5, 10, 9.5, 5, 2.5);
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Back Arm (if carrying blocks, raised overhead)
+        ctx.save();
+        ctx.translate(-3, -31);
+        if (b.role === 'hauler' && b.carryingCount > 0) {
+          ctx.rotate(-2.45);
+          drawCapsule(0, 0, 0, 12, 3, '#D8C7B8', '#8C7A6B');
+        } else {
+          ctx.rotate(-armSwing);
+          drawCapsule(0, 0, 0, 11, 2.8, '#383C47', '#191B20');
+        }
+        ctx.restore();
+
+        // 4. 3D-Shaded Charcoal Torso & Gold Safety Harness
+        const torsoGrad = ctx.createLinearGradient(-9, -34, 9, -15);
+        torsoGrad.addColorStop(0, '#363A45');
+        torsoGrad.addColorStop(0.55, '#1E2027');
+        torsoGrad.addColorStop(1, '#0F1014');
+        ctx.fillStyle = torsoGrad;
+        ctx.beginPath();
+        ctx.roundRect(-8.5, -34, 17, 19, 6);
+        ctx.fill();
+
+        // Metallic Gold Toolbelt & Buckle
+        ctx.fillStyle = '#111216';
+        ctx.fillRect(-8.5, -19, 17, 3.5);
+        ctx.fillStyle = '#E5C65C';
+        ctx.beginPath();
+        ctx.roundRect(1, -19.5, 5, 4.5, 1);
+        ctx.fill();
+
+        // Gold Reflective Vest Straps
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-4, -33.5);
+        ctx.lineTo(-4, -19);
+        ctx.moveTo(4, -33.5);
+        ctx.lineTo(4, -19);
+        ctx.stroke();
+
+        // 5. Front Leg + Boot
+        ctx.save();
+        ctx.translate(2, -16);
+        ctx.rotate(legSwing);
+        drawCapsule(0, 0, 0, 12, 3.8, '#3B3F4B', '#16181D');
+        ctx.fillStyle = '#24262E';
+        ctx.beginPath();
+        ctx.roundRect(-3.5, 10, 10, 5.2, 2.5);
+        ctx.fill();
+        // Gold toe-cap glint
+        ctx.fillStyle = '#D4AF37';
+        ctx.fillRect(3.5, 11.5, 2.5, 2.5);
+        ctx.restore();
+
+        // 6. 3D Sphere-Lit Head
+        const headGrad = ctx.createRadialGradient(2.5, -42, 1.5, 0, -40, 8);
+        headGrad.addColorStop(0, '#F5E4D3');
+        headGrad.addColorStop(0.7, '#C9AE96');
+        headGrad.addColorStop(1, '#7D6654');
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.arc(0, -40.5, 6.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eye & subtle brow
+        ctx.fillStyle = '#0B0B0D';
+        ctx.beginPath();
+        ctx.arc(3.5, -40.8, 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 7. Brushed Gold 3D Hardhat with Specular Highlight
+        const hatGrad = ctx.createLinearGradient(-8, -50, 8, -42);
+        hatGrad.addColorStop(0, '#F7E18B');
+        hatGrad.addColorStop(0.5, '#D4AF37');
+        hatGrad.addColorStop(1, '#7E6110');
+        ctx.fillStyle = hatGrad;
+        ctx.beginPath();
+        ctx.arc(0, -43.5, 7.6, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Hardhat Brim
+        ctx.fillStyle = '#E5C65C';
+        ctx.beginPath();
+        ctx.roundRect(-8.5, -44.2, 18.5, 2.6, 1.3);
+        ctx.fill();
+
+        // 8. Front Arm + Tool (Wrench / Torch / Blueprint / Carrying Cubes)
+        ctx.save();
+        ctx.translate(2.5, -31);
+
+        if (b.role === 'welder' || b.role === 'climber') {
+          const workSwing = b.isWorking ? Math.sin(time * 16 + b.phaseOffset) * 0.55 - 1.35 : armSwing;
+          ctx.rotate(workSwing);
+          drawCapsule(0, 0, 0, 11, 3, '#454957', '#1C1E24');
+
+          // Metallic Wrench / Torch in hand
+          ctx.translate(0, 10.5);
+          ctx.rotate(0.4);
+          const wrenchGrad = ctx.createLinearGradient(-2, 0, 14, 0);
+          wrenchGrad.addColorStop(0, '#D4AF37');
+          wrenchGrad.addColorStop(0.5, '#FAF9F6');
+          wrenchGrad.addColorStop(1, '#9E8225');
+          ctx.fillStyle = wrenchGrad;
+          ctx.beginPath();
+          ctx.roundRect(-1.5, -1.5, 14, 3, 1.2);
+          ctx.fill();
+          // Wrench jaw
+          ctx.beginPath();
+          ctx.arc(12.5, 0, 3.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0B0B0D';
+          ctx.beginPath();
+          ctx.arc(13.8, 0, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.role === 'hauler' && b.carryingCount > 0) {
+          ctx.rotate(-2.45);
+          drawCapsule(0, 0, 0, 12, 3.1, '#454957', '#1C1E24');
+        } else if (b.role === 'inspector') {
+          const waveAngle = b.isWaving ? -2.3 + Math.sin(time * 14) * 0.45 : armSwing - 0.35;
+          ctx.rotate(waveAngle);
+          drawCapsule(0, 0, 0, 11, 3, '#454957', '#1C1E24');
+          // Rolled gold-trimmed blueprint scroll
+          if (!b.isWaving) {
+            ctx.fillStyle = '#FAF9F6';
+            ctx.beginPath();
+            ctx.roundRect(-2, 9, 11, 3.5, 1.5);
+            ctx.fill();
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(2, 8.8, 2.5, 3.9);
+          }
+        }
+        ctx.restore();
+
+        // 9. Stacked 3D Gold Isometric UI Cubes carried overhead by Builder 2
+        if (b.role === 'hauler' && b.carryingCount > 0) {
+          ctx.save();
+          ctx.scale(b.facing, 1); // Keep isometric lighting consistent
+          for (let c = 0; c < b.carryingCount; c++) {
+            drawIsometricGoldCube(0, -56 - c * 10, 9.5);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // Draw Sleek Brushed-Gold & Bronze Tower Crane mounted on Live Studio Workshop card
+      function drawTowerCrane(time) {
+        if (width < 640) return; // Clean mobile view
+        const card = anchors.cardBox;
+        const baseX = card.x + card.w - 44;
+        const baseY = card.y + 4;
+        const mastHeight = 76;
+        const jibAngle = Math.sin(time * 0.85) * 0.045;
+        const hoistOffset = Math.sin(time * 1.6) * 11;
+
+        ctx.save();
+
+        // Base mounting plate anchored on top-right edge of card
+        ctx.fillStyle = '#1E2025';
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(baseX - 16, baseY - 5, 32, 9, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Lattice Mast (Bronze & Gold gradient)
+        const mastGrad = ctx.createLinearGradient(baseX - 6, baseY - mastHeight, baseX + 6, baseY);
+        mastGrad.addColorStop(0, '#E5C65C');
+        mastGrad.addColorStop(0.5, '#B38B22');
+        mastGrad.addColorStop(1, '#5C440C');
+        ctx.strokeStyle = mastGrad;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(baseX - 5, baseY - mastHeight, 10, mastHeight - 4);
+
+        // Cross-bracing lattice lines
+        ctx.lineWidth = 1.1;
+        for (let y = baseY - 14; y > baseY - mastHeight + 6; y -= 12) {
+          ctx.beginPath();
+          ctx.moveTo(baseX - 5, y);
+          ctx.lineTo(baseX + 5, y - 10);
+          ctx.moveTo(baseX + 5, y);
+          ctx.lineTo(baseX - 5, y - 10);
+          ctx.stroke();
+        }
+
+        // Swinging Jib Arm Assembly
+        ctx.translate(baseX, baseY - mastHeight);
+        ctx.rotate(jibAngle);
+
+        // Apex Peak
+        ctx.fillStyle = '#D4AF37';
+        ctx.beginPath();
+        ctx.moveTo(-6, 0);
+        ctx.lineTo(0, -14);
+        ctx.lineTo(6, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Main Horizontal Jib (extends left over card) + Counter-Jib (right)
+        const jibGrad = ctx.createLinearGradient(-125, 0, 38, 0);
+        jibGrad.addColorStop(0, '#F3DA7B');
+        jibGrad.addColorStop(0.6, '#D4AF37');
+        jibGrad.addColorStop(1, '#7D6014');
+        ctx.fillStyle = jibGrad;
+        ctx.beginPath();
+        ctx.roundRect(-126, -3, 164, 5, 2);
+        ctx.fill();
+
+        // Guy-wires from apex to jib tips
+        ctx.strokeStyle = 'rgba(229, 198, 92, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, -13);
+        ctx.lineTo(-116, -2);
+        ctx.moveTo(0, -13);
+        ctx.lineTo(34, -2);
+        ctx.stroke();
+
+        // Bronze Counterweight on right tail
+        ctx.fillStyle = '#2B2D36';
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(22, 2, 14, 11, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Trolley & Hoisting Cable on left boom
+        const trolleyX = -96 + Math.cos(time * 0.7) * 14;
+        const cableLen = 28 + hoistOffset;
+
+        ctx.fillStyle = '#FAF9F6';
+        ctx.fillRect(trolleyX - 4, 1, 8, 4);
+
+        ctx.strokeStyle = 'rgba(250, 249, 246, 0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(trolleyX, 5);
+        ctx.lineTo(trolleyX, 5 + cableLen);
+        ctx.stroke();
+
+        // Glowing Suspended Gold Beam
+        const beamY = 5 + cableLen;
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.75)';
+        ctx.shadowBlur = 12;
+        const beamGrad = ctx.createLinearGradient(trolleyX - 22, beamY, trolleyX + 22, beamY + 7);
+        beamGrad.addColorStop(0, '#F7E396');
+        beamGrad.addColorStop(0.5, '#D4AF37');
+        beamGrad.addColorStop(1, '#9E7B1B');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.roundRect(trolleyX - 22, beamY, 44, 7, 2.5);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.restore();
+      }
+
+      // 4 Autonomous Free-Roaming Builders
+      const builders = [
+        {
+          id: 'welder',
+          role: 'welder',
+          name: 'Headline Polisher',
+          x: 240,
+          y: 235,
+          facing: 1,
+          scale: 1.02,
+          phaseOffset: 0.2,
+          isMoving: true,
+          isWorking: false,
+          workTimer: 0,
+          sparkCooldown: 0,
+          message: 'Polishing mobile 60fps...'
+        },
+        {
+          id: 'hauler',
+          role: 'hauler',
+          name: 'Block Hauler',
+          x: 70,
+          y: 445,
+          facing: 1,
+          scale: 1.0,
+          phaseOffset: 1.7,
+          isMoving: true,
+          carryingCount: 2,
+          dir: 1,
+          pauseTimer: 0,
+          message: 'Stacking fresh UI sections...'
+        },
+        {
+          id: 'climber',
+          role: 'climber',
+          name: 'Workshop Mechanic',
+          x: 650,
+          y: 120,
+          facing: 1,
+          scale: 0.96,
+          phaseOffset: 3.1,
+          isMoving: true,
+          isWorking: false,
+          edgeProgress: 0.15,
+          workTimer: 0,
+          sparkCooldown: 0,
+          message: 'Weekly edits queued!'
+        },
+        {
+          id: 'inspector',
+          role: 'inspector',
+          name: 'Site Architect',
+          x: 520,
+          y: 515,
+          facing: -1,
+          scale: 1.0,
+          phaseOffset: 4.4,
+          isMoving: true,
+          isWaving: false,
+          waveTimer: 0,
+          targetX: 460,
+          targetY: 500,
+          message: 'Zero template bloat.'
+        }
+      ];
+
+      function updateBuilders(dt) {
+        // 1. Builder 1: Patrols near the 'person' headline & emits falling gold sparks
+        const b1 = builders[0];
+        const pBox = anchors.personBox;
+        const target1X = pBox.x + pBox.w * 0.5 + Math.sin(performance.now() * 0.0009) * (pBox.w * 0.55 + 24);
+        const target1Y = pBox.y + pBox.h + 12;
+
+        if (b1.workTimer > 0) {
+          b1.workTimer -= dt;
+          b1.isMoving = false;
+          b1.isWorking = true;
+          b1.sparkCooldown -= dt;
+          if (b1.sparkCooldown <= 0) {
+            spawnSparks(b1.x + b1.facing * 14, b1.y - 26, 3, b1.facing);
+            b1.sparkCooldown = 0.14;
+          }
+        } else {
+          b1.isWorking = false;
+          const dx = target1X - b1.x;
+          const dy = target1Y - b1.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 4) {
+            b1.isMoving = true;
+            b1.facing = dx >= 0 ? 1 : -1;
+            b1.x += (dx / dist) * 52 * dt;
+            b1.y += (dy / dist) * 42 * dt;
+          } else {
+            b1.isMoving = false;
+            b1.workTimer = 1.6 + Math.random() * 1.2;
+          }
+        }
+
+        // 2. Builder 2: Walks between left margin & CTA buttons carrying 3D isometric gold cubes
+        const b2 = builders[1];
+        const leftBound = Math.max(36, anchors.ctaBox.x - 42);
+        const rightBound = Math.min(width - 40, anchors.ctaBox.x + anchors.ctaBox.w + 26);
+        const floorY = anchors.ctaBox.y + anchors.ctaBox.h + 10;
+
+        b2.y += (floorY - b2.y) * Math.min(1, dt * 5);
+
+        if (b2.pauseTimer > 0) {
+          b2.pauseTimer -= dt;
+          b2.isMoving = false;
+        } else {
+          b2.isMoving = true;
+          b2.facing = b2.dir;
+          b2.x += b2.dir * 58 * dt;
+
+          if (b2.dir === 1 && b2.x >= rightBound) {
+            b2.x = rightBound;
+            b2.dir = -1;
+            b2.pauseTimer = 0.9;
+            // Set down a cube near the CTA button!
+            if (b2.carryingCount > 0) {
+              b2.carryingCount--;
+              ideaBlocks.push({
+                x: b2.x + 14,
+                y: b2.y - 12,
+                vy: 0,
+                life: 8.5,
+                label: ''
+              });
+            }
+          } else if (b2.dir === -1 && b2.x <= leftBound) {
+            b2.x = leftBound;
+            b2.dir = 1;
+            b2.pauseTimer = 0.8;
+            b2.carryingCount = 2; // Pick up fresh stack of gold cubes
+          }
+        }
+
+        // 3. Builder 3: Climbs & walks along top/left edges of LIVE STUDIO WORKSHOP card tightening bolts
+        const b3 = builders[2];
+        const cBox = anchors.cardBox;
+        if (width >= 640) {
+          if (b3.workTimer > 0) {
+            b3.workTimer -= dt;
+            b3.isMoving = false;
+            b3.isWorking = true;
+            b3.sparkCooldown -= dt;
+            if (b3.sparkCooldown <= 0) {
+              spawnSparks(b3.x + b3.facing * 12, b3.y - 24, 2, b3.facing);
+              b3.sparkCooldown = 0.18;
+            }
+          } else {
+            b3.isWorking = false;
+            b3.isMoving = true;
+            b3.edgeProgress = (b3.edgeProgress + dt * 0.11) % 1;
+            // Smooth patrol across top edge of the card (from left corner to crane base)
+            const pingPong = b3.edgeProgress < 0.5 ? b3.edgeProgress * 2 : (1 - b3.edgeProgress) * 2;
+            const prevX = b3.x;
+            b3.x = cBox.x + 28 + pingPong * (cBox.w - 115);
+            b3.y = cBox.y + 1;
+            b3.facing = b3.x >= prevX ? 1 : -1;
+
+            if (Math.random() < dt * 0.55) {
+              b3.workTimer = 1.4;
+            }
+          }
+        } else {
+          // On narrow mobile screens, patrol near top-right badge area
+          b3.x = width - 70 + Math.sin(performance.now() * 0.001) * 28;
+          b3.y = 95;
+          b3.isMoving = true;
+        }
+
+        // 4. Builder 4: Roams the lower Hero floor, inspects blueprints & reacts to dropped idea blocks
+        const b4 = builders[3];
+        if (b4.waveTimer > 0) {
+          b4.waveTimer -= dt;
+          b4.isWaving = true;
+          b4.isMoving = false;
+        } else {
+          b4.isWaving = false;
+          // If user dropped an idea block, walk toward it!
+          const latestBlock = ideaBlocks[ideaBlocks.length - 1];
+          if (latestBlock && latestBlock.life > 5.0) {
+            b4.targetX = Math.max(40, Math.min(width - 40, latestBlock.x - 24));
+            b4.targetY = Math.max(120, Math.min(height - 16, latestBlock.y + 12));
+          }
+
+          const dx = b4.targetX - b4.x;
+          const dy = b4.targetY - b4.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist > 6) {
+            b4.isMoving = true;
+            b4.facing = dx >= 0 ? 1 : -1;
+            b4.x += (dx / dist) * 48 * dt;
+            b4.y += (dy / dist) * 34 * dt;
+          } else {
+            b4.isMoving = false;
+            if (Math.random() < dt * 0.7) {
+              b4.waveTimer = 1.3;
+              b4.targetX = 90 + Math.random() * Math.max(180, width - 180);
+              b4.targetY = Math.min(height - 18, Math.max(height * 0.68, anchors.ctaBox.y + 45));
+            }
+          }
+        }
+      }
+
+      function updateParticlesAndBlocks(dt) {
+        // Sparks with gravity
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 210 * dt; // Gravity
+          s.life -= dt;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+          }
+        }
+
+        // Dropped 3D idea blocks
+        for (let i = ideaBlocks.length - 1; i >= 0; i--) {
+          const blk = ideaBlocks[i];
+          if (blk.vy !== 0) {
+            blk.y += blk.vy * dt;
+            blk.vy += 480 * dt;
+            if (blk.y >= blk.groundY) {
+              blk.y = blk.groundY;
+              blk.vy = 0;
+              spawnSparks(blk.x, blk.y + 6, 5, 0);
+            }
+          }
+          blk.life -= dt;
+          if (blk.life <= 0) {
+            ideaBlocks.splice(i, 1);
+          }
+        }
+      }
+
+      function renderScene(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const timeSec = now / 1000;
+
+        if (!isPaused) {
+          updateBuilders(dt);
+          updateParticlesAndBlocks(dt);
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Render dropped 3D gold idea blocks
+        for (const blk of ideaBlocks) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, blk.life * 0.8);
+          drawIsometricGoldCube(blk.x, blk.y, 11, blk.label);
+          ctx.restore();
+        }
+
+        // 2. Render mounted Tower Crane on top-right of Live Studio Workshop card
+        drawTowerCrane(timeSec);
+
+        // 3. Render all 4 free-roaming 3D builders sorted by Y depth
+        const sortedBuilders = [...builders].sort((a, b) => a.y - b.y);
+        for (const b of sortedBuilders) {
+          draw3DBuilder(b, timeSec);
+        }
+
+        // 4. Render glowing gold sparks
+        for (const s of sparks) {
+          const alpha = Math.max(0, s.life / s.maxLife);
+          ctx.save();
+          ctx.fillStyle = `rgba(247, 225, 139, ${alpha})`;
+          ctx.shadowColor = '#D4AF37';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 5. Update glassmorphism speech bubble position if active
+        const activeSpeaker = forcedBubbleBuilder || hoveredBuilder;
+        if (activeSpeaker) {
+          bubbleEl.classList.remove('hidden');
+          bubbleEl.style.left = `${Math.max(105, Math.min(width - 105, activeSpeaker.x))}px`;
+          bubbleEl.style.top = `${Math.max(46, activeSpeaker.y - 62)}px`;
+          bubbleTextEl.textContent = activeSpeaker.message;
+        } else {
+          bubbleEl.classList.add('hidden');
+        }
+
+        requestAnimationFrame(renderScene);
+      }
+
+      // Hover detection over the Hero section without blocking buttons
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let found = null;
+        for (const b of builders) {
+          if (Math.hypot(mx - b.x, my - (b.y - 24)) < 36) {
+            found = b;
+            break;
+          }
+        }
+        hoveredBuilder = found;
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        hoveredBuilder = null;
+      });
+
+      // Click anywhere on Hero backdrop (ignoring buttons/links) to drop a 3D gold idea block
+      const ideaLabels = ['New Page', 'Weekly Edit', '60fps UI', 'SEO Boost', 'Case Study'];
+      let ideaCounter = 0;
+
+      heroSection.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const rect = heroSection.getBoundingClientRect();
+        const cx = Math.max(36, Math.min(width - 36, e.clientX - rect.left));
+        const cy = Math.max(60, Math.min(height - 24, e.clientY - rect.top));
+
+        // Check if user clicked directly on a builder
+        for (const b of builders) {
+          if (Math.hypot(cx - b.x, cy - (b.y - 24)) < 40) {
+            b.waveTimer = 1.5;
+            b.workTimer = 1.5;
+            forcedBubbleBuilder = b;
+            clearTimeout(forcedBubbleTimer);
+            forcedBubbleTimer = setTimeout(() => {
+              forcedBubbleBuilder = null;
+            }, 2600);
+            spawnSparks(b.x, b.y - 28, 7, b.facing);
+            return;
+          }
+        }
+
+        // Otherwise drop a 3D gold idea block that drops onto the surface and attracts the crew
+        const label = ideaLabels[ideaCounter % ideaLabels.length];
+        ideaCounter++;
+        if (ideaBlocks.length >= 5) ideaBlocks.shift();
+
+        ideaBlocks.push({
+          x: cx,
+          y: Math.max(30, cy - 35),
+          groundY: cy,
+          vy: 60,
+          life: 9.0,
+          label
+        });
+
+        // Have Site Architect wave and walk toward the new block
+        const architect = builders[3];
+        architect.message = `Building "${label}"!`;
+        forcedBubbleBuilder = architect;
+        clearTimeout(forcedBubbleTimer);
+        forcedBubbleTimer = setTimeout(() => {
+          forcedBubbleBuilder = null;
+          architect.message = 'Zero template bloat.';
+        }, 2500);
+      });
+
+      // Expose toggle pause function globally
+      window.toggleCrewPause = function (e) {
+        if (e) e.stopPropagation();
+        isPaused = !isPaused;
+        const dot = document.getElementById('crewStatusDot');
+        const label = document.getElementById('crewStatusLabel');
+        if (isPaused) {
+          dot.className = 'w-2 h-2 rounded-full bg-white/40';
+          label.textContent = 'Pause Crew';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          label.textContent = 'Crew Active';
+        }
+      };
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        requestAnimationFrame(renderScene);
+      });
+      resizeCanvas();
+    })();
+
+    // =====================================================================
+    // 3. SELECTED WORK PREVIEW / ARCHITECTURE TABS
+    // =====================================================================
+    function switchProjectTab(projectKey, tabName, clickedBtn) {
+      const visualEl = document.getElementById(`${projectKey}-visual`);
+      const highlightsEl = document.getElementById(`${projectKey}-highlights`);
+
+      if (tabName === 'visual') {
+        visualEl.classList.remove('hidden');
+        highlightsEl.classList.add('hidden');
+      } else {
+        visualEl.classList.add('hidden');
+        highlightsEl.classList.remove('hidden');
+      }
+
+      document.querySelectorAll(`.${projectKey}-tab`).forEach(btn => {
+        btn.classList.remove('bg-gold', 'text-obsidian');
+        btn.classList.add('bg-white/10', 'text-white/75');
+      });
+
+      clickedBtn.classList.remove('bg-white/10', 'text-white/75');
+      clickedBtn.classList.add('bg-gold', 'text-obsidian');
+    }
+
+    // =====================================================================
+    // 4. PRICING & RETAINERS TABS + CURRENCY SWITCH
+    // =====================================================================
+    function switchPricingTab(mode) {
+      const tabOneTime = document.getElementById('tabOneTime');
+      const tabMonthly = document.getElementById('tabMonthly');
+      const panelOneTime = document.getElementById('pricingPanelOneTime');
+      const panelMonthly = document.getElementById('pricingPanelMonthly');
+
+      if (mode === 'onetime') {
+        tabOneTime.className = 'px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-studioWhite transition-all duration-200 cursor-pointer';
+        tabMonthly.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-obsidian/70 hover:text-obsidian transition-all duration-200 cursor-pointer';
+        panelOneTime.classList.remove('hidden');
+        panelMonthly.classList.add('hidden');
+      } else {
+        tabMonthly.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-studioWhite transition-all duration-200 cursor-pointer';
+        tabOneTime.className = 'px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-obsidian/70 hover:text-obsidian transition-all duration-200 cursor-pointer';
+        panelMonthly.classList.remove('hidden');
+        panelOneTime.classList.add('hidden');
+      }
+    }
+
+    function setCurrency(currency) {
+      const btnINR = document.getElementById('btnINR');
+      const btnUSD = document.getElementById('btnUSD');
+
+      if (currency === 'INR') {
+        btnINR.classList.add('bg-obsidian', 'text-studioWhite');
+        btnINR.classList.remove('text-obsidian/65');
+        btnUSD.classList.remove('bg-obsidian', 'text-studioWhite');
+        btnUSD.classList.add('text-obsidian/65');
+      } else {
+        btnUSD.classList.add('bg-obsidian', 'text-studioWhite');
+        btnUSD.classList.remove('text-obsidian/65');
+        btnINR.classList.remove('bg-obsidian', 'text-studioWhite');
+        btnINR.classList.add('text-obsidian/65');
+      }
+
+      document.querySelectorAll('.price-display').forEach(el => {
+        el.textContent = currency === 'INR' ? el.dataset.inr : el.dataset.usd;
+      });
+    }
+
+    // =====================================================================
+    // 5. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER
+    // =====================================================================
+    const briefState = {
+      planName: 'Business Growth Landing Page',
+      planPrice: '₹14,999 ($220)',
+      timeline: 'Within 1–2 Weeks'
+    };
+
+    function setBriefPlan(planName, planPrice, clickedBtn = null) {
+      briefState.planName = planName;
+      briefState.planPrice = planPrice;
+
+      document.querySelectorAll('.brief-plan-btn').forEach(btn => {
+        const isSelected = clickedBtn ? btn === clickedBtn : btn.dataset.plan === planName;
+        const sub = btn.querySelector('.plan-sub');
+
+        if (isSelected) {
+          btn.className = 'brief-plan-btn px-3.5 py-3 rounded-xl border-2 border-gold bg-gold text-obsidian text-xs font-semibold text-left transition cursor-pointer';
+          if (sub) {
+            sub.classList.remove('text-white/55');
+            sub.classList.add('text-obsidian/80');
+          }
+        } else {
+          btn.className = 'brief-plan-btn px-3.5 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer';
+          if (sub) {
+            sub.classList.add('text-white/55');
+            sub.classList.remove('text-obsidian/80');
+          }
+        }
+      });
+
+      renderLiveBrief();
+    }
+
+    function setBriefTimeline(timelineVal, clickedBtn = null) {
+      briefState.timeline = timelineVal;
+
+      document.querySelectorAll('.brief-time-btn').forEach(btn => {
+        const isSelected = clickedBtn ? btn === clickedBtn : btn.dataset.time === timelineVal;
+        if (isSelected) {
+          btn.className = 'brief-time-btn px-4 py-3 rounded-xl border-2 border-gold bg-gold text-obsidian text-xs font-semibold text-left transition cursor-pointer';
+        } else {
+          btn.className = 'brief-time-btn px-4 py-3 rounded-xl border border-white/15 bg-obsidian/70 text-studioWhite text-xs font-semibold text-left hover:border-white/40 transition cursor-pointer';
+        }
+      });
+
+      renderLiveBrief();
+    }
+
+    // Triggered when clicking "Select Plan" on any One-Time or Monthly card
+    function selectPlan(planName, planPrice, suggestedTimeline) {
+      setBriefPlan(planName, planPrice);
+      if (suggestedTimeline) {
+        setBriefTimeline(suggestedTimeline);
+      }
+      const builderEl = document.getElementById('brief-builder');
+      if (builderEl) {
+        builderEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderLiveBrief() {
+      const nameVal = document.getElementById('briefName').value.trim();
+      const bizVal = document.getElementById('briefBusiness').value.trim();
+      const notesVal = document.getElementById('briefNotes').value.trim();
+      const box = document.getElementById('liveBriefBox');
+      const waLink = document.getElementById('waBriefLink');
+
+      const intro = nameVal
+        ? `Hi Digvijay! I’m ${nameVal}${bizVal ? ` from ${bizVal}` : ''}.`
+        : `Hi Digvijay!${bizVal ? ` Reaching out from ${bizVal}.` : ''}`;
+
+      const notesPart = notesVal ? ` Notes: ${notesVal}` : '';
+      const message = `${intro} I’d like to get started with the ${briefState.planName} (${briefState.planPrice}) plan with Persona Digital. My target timeline is ${briefState.timeline}.${notesPart} Let’s connect!`;
+
+      box.textContent = message;
+      waLink.href = `https://wa.me/${DIGVIJAY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function copyBriefText() {
+      const text = document.getElementById('liveBriefBox').textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copyBriefBtn');
+        btn.innerHTML = '<span>Copied to Clipboard!</span>';
+        setTimeout(() => {
+          btn.innerHTML = '<span>Copy Brief</span>';
+        }, 2200);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Initialize brief preview on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLiveBrief();
+    });
+  </script>
+</body>
+</html>
