@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Persona Digital — Bespoke Web Studio &amp; Growth Partner | Pune</title>
-  <meta name="description" content="Websites that feel like a person, not a template. Custom personal portfolios, conversion-focused business websites, and dedicated monthly growth plans in Pune, India." />
+  <title>Persona Digital — Bespoke 3D Web Studio &amp; Growth Partner | Pune</title>
+  <meta name="description" content="Websites that feel like a person, not a template. Custom personal portfolios, conversion-focused business websites, interactive 3D craft, and dedicated monthly growth plans in Pune, India." />
 
-  <!-- Google Fonts: DM Serif Display, Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: DM Serif Display, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,7 +31,7 @@
           },
           fontFamily: {
             serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           letterSpacing: {
@@ -47,11 +47,11 @@
     body {
       background-color: #0B0B0D;
       color: #FAF9F6;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Subtle editorial noise grain overlay */
+    /* Subtle architectural dot grid */
     .grain-overlay {
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
       background-size: 24px 24px;
@@ -76,10 +76,91 @@
       width: 100%;
     }
 
-    /* Browser frame lift on hover */
-    .project-card:hover .browser-mockup {
-      transform: translateY(-4px);
+    /* =====================================================================
+       3D MAGNETIC TILT & BRUSHED-GOLD SPECULAR SHEEN
+    ====================================================================== */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        460px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(212, 175, 55, 0.16),
+        transparent 62%
+      );
+      z-index: 5;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-pop {
+      transform: translateZ(20px);
+      transform-style: preserve-3d;
+    }
+
+    /* =====================================================================
+       SCROLL-SCRUBBED 3D ISOMETRIC PERSPECTIVE CHOREOGRAPHY
+    ====================================================================== */
+    .scroll-3d-entry {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+
+    /* =====================================================================
+       EXPLODED 3D ARCHITECTURAL LAYER INSPECTOR
+    ====================================================================== */
+    .layer-stack-scene {
+      perspective: 1200px;
+      min-height: 220px;
+    }
+
+    .layer-plane {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease, border-color 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .layers-exploded .layer-plane-1 {
+      transform: rotateX(16deg) rotateY(-10deg) translateY(-10px) translateZ(0px);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .layers-exploded .layer-plane-2 {
+      transform: rotateX(16deg) rotateY(-10deg) translateY(0px) translateZ(28px);
       border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .layers-exploded .layer-plane-3 {
+      transform: rotateX(16deg) rotateY(-10deg) translateY(10px) translateZ(56px);
+      border-color: #D4AF37;
+      box-shadow: 0 24px 44px -12px rgba(212, 175, 55, 0.25);
+    }
+
+    /* =====================================================================
+       FLOATING GLASSMORPHIC QUICK-JUMP DOCK
+    ====================================================================== */
+    .dock-item {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+    .dock-item:hover {
+      transform: translateY(-4px) scale(1.06);
     }
 
     /* Smooth tab entrance */
@@ -89,14 +170,6 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* FAQ chevron */
-    .faq-chevron {
-      transition: transform 0.25s ease;
-    }
-    .faq-open .faq-chevron {
-      transform: rotate(180deg);
     }
 
     /* Custom scrollbar */
@@ -172,10 +245,10 @@
   </header>
 
   <!-- =====================================================================
-       2. HERO SECTION + FULL-CANVAS 3D-SHADED "LITTLE HEROES" CREW
+       2. HERO SECTION + FULL-CANVAS 3D-SHADED "LITTLE HEROES" + HOTSPOTS + 3D PD ARTIFACT
   ====================================================================== -->
-  <section id="home" class="relative bg-obsidian grain-overlay pt-12 pb-20 sm:pt-16 sm:pb-28 border-b border-white/10 overflow-hidden select-none">
-    <!-- Subtle ambient gold glow -->
+  <section id="home" class="relative bg-obsidian grain-overlay pt-12 pb-24 sm:pt-16 sm:pb-32 border-b border-white/10 overflow-hidden select-none">
+    <!-- Ambient Gold Glow -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div class="absolute -top-32 left-1/3 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-gold/10 blur-[135px]"></div>
     </div>
@@ -190,7 +263,7 @@
     <!-- GLASSMORPHISM SPEECH BUBBLE (Tracks hovered/clicked builder) -->
     <div
       id="crewGlassBubble"
-      class="pointer-events-none hidden absolute z-30 -translate-x-1/2 -translate-y-full px-3.5 py-1.5 rounded-full bg-charcoal/90 backdrop-blur-md border border-gold/60 text-studioWhite text-[11px] sm:text-xs font-mono shadow-xl shadow-black/50 flex items-center gap-2 whitespace-nowrap transition-opacity duration-200"
+      class="pointer-events-none hidden absolute z-30 -translate-x-1/2 -translate-y-full px-3.5 py-1.5 rounded-full bg-charcoal/95 backdrop-blur-md border border-gold/60 text-studioWhite text-[11px] sm:text-xs font-mono shadow-xl shadow-black/50 flex items-center gap-2 whitespace-nowrap transition-opacity duration-200"
     >
       <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
       <span id="crewGlassBubbleText">Polishing mobile 60fps...</span>
@@ -198,25 +271,14 @@
 
     <!-- HERO CONTENT CONTAINER -->
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Top Control Strip: Crew Active / Pause Toggle Pill -->
-      <div class="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+      <!-- Top Studio Eyebrow -->
+      <div class="mb-6 sm:mb-8">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03]">
           <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
           <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-eyebrow uppercase text-white/80">
             WEB STUDIO &amp; GROWTH PARTNER &bull; PUNE, INDIA
           </span>
         </div>
-
-        <!-- <button
-          type="button"
-          id="toggleCrewBtn"
-          onclick="toggleCrewPause(event)"
-          class="relative z-30 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-charcoal/85 backdrop-blur-md font-mono text-[11px] font-medium text-white/80 hover:text-gold hover:border-gold/50 transition cursor-pointer shadow-md"
-          title="Pause or resume the 3D workshop crew"
-        >
-          <span id="crewStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="crewStatusLabel">Crew Active</span>
-        </button> -->
       </div>
 
       <!-- Main 12-Column Hero Grid -->
@@ -251,56 +313,56 @@
             </a>
           </div>
 
-          <!-- Subtle Interactive Hint -->
+          <!-- Interactive Hint -->
           <p class="mt-6 font-mono text-[11px] text-white/45 flex items-center gap-2">
             <span class="text-gold">&#10022;</span>
-            <span>Tip: Click anywhere on the dark hero backdrop to drop a gold idea block for the crew.</span>
+            <span>Click anywhere on the dark backdrop to drop a 3D gold idea block for the crew.</span>
           </p>
         </div>
 
-        <!-- Right 5 Columns: LIVE STUDIO WORKSHOP Card (Crane mounted on top-right corner via Canvas!) -->
-        <div class="lg:col-span-5 mt-4 lg:mt-0">
-          <div id="liveWorkshopCard" class="relative rounded-3xl border border-white/15 bg-charcoal/90 backdrop-blur-sm p-6 sm:p-7 shadow-2xl">
+        <!-- Right 5 Columns: LIVE STUDIO WORKSHOP Card -->
+        <div class="lg:col-span-5 mt-4 lg:mt-0 tilt-stage">
+          <div id="liveWorkshopCard" class="tilt-card relative rounded-3xl border border-white/15 bg-charcoal/90 backdrop-blur-sm p-6 sm:p-7 shadow-2xl">
             <!-- Top Bar -->
-            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+            <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
                 <span class="font-mono text-xs font-semibold tracking-wider uppercase text-white/85">Live Studio Workshop</span>
               </div>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                Accepting Dec 2026 Projects
+                Dec 2026 Slots Open
               </span>
             </div>
 
             <!-- Studio Proof Metrics -->
-            <div class="space-y-4">
-              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs text-white/55">One-Time Launches</p>
-                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">3 – 10 Day Sprints</p>
+                  <p class="text-[11px] text-white/55">One-Time Launches</p>
+                  <p class="font-serif text-lg sm:text-xl text-studioWhite">3 – 10 Day Sprints</p>
                 </div>
-                <span class="font-mono px-3 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold whitespace-nowrap">
+                <span class="font-mono px-2.5 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold">
                   From ₹7,999
                 </span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+              <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs text-white/55">Monthly Care &amp; Growth</p>
-                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">Weekly Updates &amp; Edits</p>
+                  <p class="text-[11px] text-white/55">Monthly Care &amp; Growth</p>
+                  <p class="font-serif text-lg sm:text-xl text-studioWhite">Weekly Updates</p>
                 </div>
-                <span class="font-mono px-3 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold text-right leading-tight">
+                <span class="font-mono px-2.5 py-1 rounded-full bg-gold/15 border border-gold/25 text-gold text-xs font-semibold">
                   ₹4,999 – ₹21,999/mo
                 </span>
               </div>
 
-              <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
+              <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs text-white/55">Infrastructure &amp; Speed</p>
-                  <p class="font-serif text-xl sm:text-2xl text-studioWhite mt-0.5">₹0 Hosting Retainers</p>
+                  <p class="text-[11px] text-white/55">Infrastructure &amp; Speed</p>
+                  <p class="font-serif text-lg sm:text-xl text-studioWhite">₹0 Hosting Retainers</p>
                 </div>
-                <span class="font-mono px-3 py-1 rounded-full bg-white/10 text-white/80 text-xs font-medium whitespace-nowrap">
+                <span class="font-mono px-2.5 py-1 rounded-full bg-white/10 text-white/80 text-xs font-medium">
                   Cloudflare / Firebase
                 </span>
               </div>
@@ -312,7 +374,7 @@
   </section>
 
   <!-- =====================================================================
-       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0)
+       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0 + 3D TILT + LAYER INSPECTOR)
   ====================================================================== -->
   <section id="work" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -327,25 +389,25 @@
           </h2>
         </div>
         <p class="text-sm sm:text-base text-obsidian/70 max-w-md leading-relaxed">
-          Every project is custom-coded around the person or company behind it—never squeezed into an off-the-shelf template.
+          Every project is custom-coded around the person or company behind it. Click <strong class="text-obsidian">Inspect in 3D Layers</strong> on either build to see how we stack speed, UX, and zero-cost hosting.
         </p>
       </div>
 
       <!-- 2-Column Case Study Showcase -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 tilt-stage">
 
         <!-- PROJECT 1: SOHAM AKHADE -->
-        <article class="project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-obsidian/5">
+        <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <!-- Browser Mockup -->
-            <div class="browser-mockup rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 transition-all duration-300">
+            <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 shadow-lg">
               <div class="px-4 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-gold/75"></span>
                 </div>
-                <span class="text-[11px] font-mono text-white/55 truncate max-w-[190px] sm:max-w-none">
+                <span class="text-[11px] font-mono text-white/55 truncate max-w-[175px] sm:max-w-none">
                   sohamakhade-portfolio.pages.dev
                 </span>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
@@ -354,24 +416,29 @@
               </div>
 
               <div class="p-5 sm:p-6 bg-gradient-to-br from-[#121216] via-[#0B0B0D] to-[#171510]">
-                <div class="flex items-center gap-2 mb-4">
-                  <button
-                    type="button"
-                    onclick="switchProjectTab('soham', 'visual', this)"
-                    class="soham-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
-                  >
-                    Visual Preview
-                  </button>
-                  <button
-                    type="button"
-                    onclick="switchProjectTab('soham', 'highlights', this)"
-                    class="soham-tab px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/75 hover:text-white transition cursor-pointer"
-                  >
-                    Architecture &amp; Stack
-                  </button>
+                <!-- View Switcher + 3D Layers Trigger -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="switchProjectTab('soham', 'visual', this)"
+                      class="soham-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
+                    >
+                      Visual Preview
+                    </button>
+                    <button
+                      type="button"
+                      onclick="switchProjectTab('soham', 'layers', this)"
+                      class="soham-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:text-white transition cursor-pointer"
+                    >
+                      <span class="text-gold">&#9670;</span>
+                      <span>Inspect in 3D Layers</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div id="soham-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] flex flex-col justify-between">
+                <!-- Standard Visual Preview -->
+                <div id="soham-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[205px] flex flex-col justify-between">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-[10px] tracking-widest uppercase text-gold font-semibold">Digital Marketing Executive</span>
                     <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/75">Scroll-Linked</span>
@@ -386,24 +453,34 @@
                   </div>
                 </div>
 
-                <div id="soham-highlights" class="hidden fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] space-y-2.5 text-xs text-white/80">
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">01.</span>
-                    <span><strong>Scroll-Linked Frame Playback:</strong> Smooth motion choreography paired with DM Serif Display editorial typography.</span>
+                <!-- Exploded 3D Layer Inspector -->
+                <div id="soham-layers" class="hidden fade-in layer-stack-scene layers-exploded py-2 px-1 space-y-2.5">
+                  <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-gold mb-0.5">
+                      <span>LAYER 03 &bull; EDGE INFRASTRUCTURE</span>
+                      <span>₹0/mo</span>
+                    </div>
+                    <p class="text-white/85">Cloudflare Pages global CDN with instant asset caching &amp; SSL.</p>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">02.</span>
-                    <span><strong>Interactive WhatsApp CTA:</strong> Instant lead conversion directly from campaign case-study modals.</span>
+                  <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-goldLight mb-0.5">
+                      <span>LAYER 02 &bull; CONVERSION PIPELINE</span>
+                      <span>WhatsApp</span>
+                    </div>
+                    <p class="text-white/80">Interactive campaign case-study modals wired to direct WhatsApp booking.</p>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">03.</span>
-                    <span><strong>Cloudflare Edge Hosting:</strong> Sub-second global delivery with zero recurring server costs.</span>
+                  <div class="layer-plane layer-plane-1 rounded-xl bg-obsidian/90 border border-white/20 p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-white/60 mb-0.5">
+                      <span>LAYER 01 &bull; MOTION ARCHITECTURE</span>
+                      <span>60fps</span>
+                    </div>
+                    <p class="text-white/70">Scroll-linked frame choreography paired with DM Serif Display typography.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
+            <div class="tilt-pop inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
               Personal Portfolio &bull; Signature Interactive
             </div>
             <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-3">
@@ -414,7 +491,7 @@
             </p>
           </div>
 
-          <div>
+          <div class="tilt-pop">
             <div class="flex flex-wrap gap-2 mb-6 font-mono">
               <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Scroll-Linked Playback</span>
               <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">DM Serif Display</span>
@@ -434,17 +511,17 @@
         </article>
 
         <!-- PROJECT 2: JAYDEEP ELEVATORS -->
-        <article class="project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-obsidian/5">
+        <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <!-- Browser Mockup -->
-            <div class="browser-mockup rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 transition-all duration-300">
+            <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-7 shadow-lg">
               <div class="px-4 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-gold/75"></span>
                 </div>
-                <span class="text-[11px] font-mono text-white/55 truncate max-w-[190px] sm:max-w-none">
+                <span class="text-[11px] font-mono text-white/55 truncate max-w-[175px] sm:max-w-none">
                   jaydeep-elevators.web.app
                 </span>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
@@ -453,24 +530,29 @@
               </div>
 
               <div class="p-5 sm:p-6 bg-gradient-to-br from-[#141619] via-[#0B0B0D] to-[#161412]">
-                <div class="flex items-center gap-2 mb-4">
-                  <button
-                    type="button"
-                    onclick="switchProjectTab('jaydeep', 'visual', this)"
-                    class="jaydeep-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
-                  >
-                    Visual Preview
-                  </button>
-                  <button
-                    type="button"
-                    onclick="switchProjectTab('jaydeep', 'highlights', this)"
-                    class="jaydeep-tab px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/75 hover:text-white transition cursor-pointer"
-                  >
-                    Architecture &amp; Stack
-                  </button>
+                <!-- View Switcher + 3D Layers Trigger -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="switchProjectTab('jaydeep', 'visual', this)"
+                      class="jaydeep-tab px-3 py-1 rounded-full text-xs font-medium bg-gold text-obsidian transition cursor-pointer"
+                    >
+                      Visual Preview
+                    </button>
+                    <button
+                      type="button"
+                      onclick="switchProjectTab('jaydeep', 'layers', this)"
+                      class="jaydeep-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:text-white transition cursor-pointer"
+                    >
+                      <span class="text-gold">&#9670;</span>
+                      <span>Inspect in 3D Layers</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div id="jaydeep-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] flex flex-col justify-between">
+                <!-- Standard Visual Preview -->
+                <div id="jaydeep-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[205px] flex flex-col justify-between">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-[10px] tracking-widest uppercase text-gold font-semibold">24-Year Legacy Engineering</span>
                     <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/75">Mobile-First</span>
@@ -485,24 +567,34 @@
                   </div>
                 </div>
 
-                <div id="jaydeep-highlights" class="hidden fade-in rounded-xl border border-white/10 bg-black/50 p-5 min-h-[164px] space-y-2.5 text-xs text-white/80">
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">01.</span>
-                    <span><strong>Mobile-First Conversion Architecture:</strong> Built for builders, societies, and industrial clients browsing on mobile.</span>
+                <!-- Exploded 3D Layer Inspector -->
+                <div id="jaydeep-layers" class="hidden fade-in layer-stack-scene layers-exploded py-2 px-1 space-y-2.5">
+                  <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-gold mb-0.5">
+                      <span>LAYER 03 &bull; SEARCH &amp; HOSTING</span>
+                      <span>Indexed</span>
+                    </div>
+                    <p class="text-white/85">Firebase Hosting + Google Search Console verified for local Pune queries.</p>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">02.</span>
-                    <span><strong>Direct Inquiry Lead Capture:</strong> Instant quote &amp; AMC consultation routing via WhatsApp and structured forms.</span>
+                  <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-goldLight mb-0.5">
+                      <span>LAYER 02 &bull; AMC &amp; QUOTE CAPTURE</span>
+                      <span>Direct Lead</span>
+                    </div>
+                    <p class="text-white/80">Structured consultation forms &amp; one-tap WhatsApp routing for builders.</p>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="font-mono text-gold font-bold">03.</span>
-                    <span><strong>Google Search Console Indexed:</strong> Clean semantic markup and fast Core Web Vitals for local Pune search.</span>
+                  <div class="layer-plane layer-plane-1 rounded-xl bg-obsidian/90 border border-white/20 p-3 text-xs text-white">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-white/60 mb-0.5">
+                      <span>LAYER 01 &bull; RESPONSIVE UI</span>
+                      <span>Mobile-First</span>
+                    </div>
+                    <p class="text-white/70">Clean engineering catalog built for fast on-site mobile browsing.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
+            <div class="tilt-pop inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-xs font-medium mb-3">
               Business Landing Page &bull; Growth Build
             </div>
             <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-3">
@@ -513,7 +605,7 @@
             </p>
           </div>
 
-          <div>
+          <div class="tilt-pop">
             <div class="flex flex-wrap gap-2 mb-6 font-mono">
               <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Mobile-First UX</span>
               <span class="px-3 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-xs text-obsidian/80">Direct Lead Capture</span>
@@ -537,7 +629,7 @@
   </section>
 
   <!-- =====================================================================
-       4. 3-STEP PROCESS SECTION (DARK OBSIDIAN)
+       4. 3-STEP PROCESS SECTION (DARK OBSIDIAN + 3D TILT CARDS)
   ====================================================================== -->
   <section id="process" class="bg-obsidian text-studioWhite py-20 sm:py-28 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -550,10 +642,10 @@
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 tilt-stage">
         <!-- Step 01 -->
-        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
-          <span class="font-mono text-3xl font-semibold text-gold block mb-4">01</span>
+        <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">01</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Discovery &amp; Brief</h3>
           <p class="text-sm text-white/70 leading-relaxed">
             A focused 15-minute conversation and simple intake checklist. Share your rough notes, photos, and goals—we structure the positioning and copy.
@@ -561,8 +653,8 @@
         </div>
 
         <!-- Step 02 -->
-        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
-          <span class="font-mono text-3xl font-semibold text-gold block mb-4">02</span>
+        <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">02</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Custom Craft &amp; Build</h3>
           <p class="text-sm text-white/70 leading-relaxed">
             We hand-craft bespoke typography, responsive layouts, and smooth interactions in clean code—delivering a live preview link within days.
@@ -570,8 +662,8 @@
         </div>
 
         <!-- Step 03 -->
-        <div class="p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
-          <span class="font-mono text-3xl font-semibold text-gold block mb-4">03</span>
+        <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
+          <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">03</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Live Launch &amp; Weekly Evolution</h3>
           <p class="text-sm text-white/70 leading-relaxed">
             Custom domain setup, SSL, and Google Search Console indexing—backed by optional monthly retainers for weekly edits, campaigns, and new pages.
@@ -582,7 +674,7 @@
   </section>
 
   <!-- =====================================================================
-       5. PRICING & RETAINERS SECTION (WARM ALABASTER #F5F4F0)
+       5. PRICING & RETAINERS SECTION (WARM ALABASTER + 3D SPECULAR TILT)
   ====================================================================== -->
   <section id="pricing" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -644,13 +736,11 @@
         </div>
       </div>
 
-      <!-- =================================================================
-           TAB A: ONE-TIME BUILDS (3 CARDS)
-      ================================================================== -->
-      <div id="pricingPanelOneTime" class="fade-in grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch">
+      <!-- TAB A: ONE-TIME BUILDS (3 CARDS) -->
+      <div id="pricingPanelOneTime" class="fade-in grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch tilt-stage">
 
         <!-- CARD 1: STARTER PRESENCE -->
-        <div class="rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
               <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Quick Launch</p>
@@ -689,15 +779,15 @@
           <button
             type="button"
             onclick="selectPlan('Starter Presence', '₹7,999 ($120)', 'Within 3–5 Days')"
-            class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+            class="tilt-pop w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
           >
             Select Plan
           </button>
         </div>
 
         <!-- CARD 2: BUSINESS GROWTH LANDING PAGE (MOST POPULAR) -->
-        <div class="relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-8 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
-          <div class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
+        <div class="tilt-card relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-8 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
+          <div class="tilt-pop absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
             Most Popular
           </div>
 
@@ -739,14 +829,14 @@
           <button
             type="button"
             onclick="selectPlan('Business Growth Landing Page', '₹14,999 ($220)', 'Within 1–2 Weeks')"
-            class="w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
+            class="tilt-pop w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
           >
             Select Plan
           </button>
         </div>
 
         <!-- CARD 3: SIGNATURE INTERACTIVE PORTFOLIO -->
-        <div class="rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
               <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Flagship Craft</p>
@@ -785,7 +875,7 @@
           <button
             type="button"
             onclick="selectPlan('Signature Interactive Portfolio', '₹21,999 ($320)', 'Within 1–2 Weeks')"
-            class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+            class="tilt-pop w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
           >
             Select Plan
           </button>
@@ -793,14 +883,12 @@
 
       </div>
 
-      <!-- =================================================================
-           TAB B: MONTHLY CARE & GROWTH PLANS (2 CARDS)
-      ================================================================== -->
+      <!-- TAB B: MONTHLY CARE & GROWTH PLANS (2 CARDS) -->
       <div id="pricingPanelMonthly" class="hidden fade-in">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto tilt-stage">
 
           <!-- MONTHLY CARD 1: ESSENTIAL CARE PLAN -->
-          <div class="rounded-3xl bg-studioWhite border border-obsidian/15 p-7 sm:p-9 flex flex-col justify-between shadow-sm">
+          <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/15 p-7 sm:p-9 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center justify-between mb-2">
                 <p class="font-mono text-xs font-semibold uppercase tracking-wider text-obsidian/55">Steady Maintenance</p>
@@ -838,15 +926,15 @@
             <button
               type="button"
               onclick="selectPlan('Essential Care Plan (Monthly)', '₹4,999/mo ($75/mo)', 'Starting This Week')"
-              class="w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
+              class="tilt-pop w-full py-3.5 px-6 rounded-full border border-obsidian text-obsidian text-sm font-semibold hover:bg-obsidian hover:text-studioWhite transition-all duration-300 cursor-pointer"
             >
               Select Plan
             </button>
           </div>
 
           <!-- MONTHLY CARD 2: DEDICATED GROWTH PARTNER (MOST POPULAR) -->
-          <div class="relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
-            <div class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
+          <div class="tilt-card relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
+            <div class="tilt-pop absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
               Most Popular
             </div>
 
@@ -891,7 +979,7 @@
             <button
               type="button"
               onclick="selectPlan('Dedicated Growth Partner (Monthly)', '₹21,999/mo ($320/mo)', 'Starting This Week')"
-              class="w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
+              class="tilt-pop w-full py-3.5 px-6 rounded-full bg-gold text-obsidian text-sm font-semibold hover:bg-goldLight transition-all duration-300 cursor-pointer"
             >
               Select Plan
             </button>
@@ -907,7 +995,6 @@
   ====================================================================== -->
   <section id="brief-builder" class="bg-obsidian text-studioWhite py-20 sm:py-28 border-b border-white/10">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
-      <!-- Brief Builder Card -->
       <div class="rounded-3xl bg-charcoal/90 border border-white/12 p-7 sm:p-12 shadow-2xl">
         <div class="max-w-2xl mb-10">
           <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-gold block mb-3">
@@ -925,7 +1012,7 @@
           <!-- Left Inputs (7 Columns) -->
           <div class="lg:col-span-7 space-y-6">
 
-            <!-- 1. Selected Plan (Synced with Pricing Cards) -->
+            <!-- 1. Selected Plan -->
             <div>
               <label class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2.5">
                 1. Selected Plan (One-Time or Monthly)
@@ -1084,7 +1171,7 @@
               <!-- WhatsApp CTA -->
               <a
                 id="waBriefLink"
-                href="https://wa.me/919921161734?text=Hi%20Digvijay!"
+                href="https://wa.me/919999999999?text=Hi%20Digvijay!"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-gold text-obsidian font-semibold text-sm hover:bg-goldLight transition-all duration-300 shadow-lg shadow-gold/10"
@@ -1110,7 +1197,43 @@
   </section>
 
   <!-- =====================================================================
-       7. CLEAN FOOTER (PERSONA DIGITAL • PUNE, INDIA)
+       7. FLOATING GLASSMORPHIC QUICK-JUMP DOCK
+  ====================================================================== -->
+  <nav
+    id="floatingDock"
+    aria-label="Quick Section Dock"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 transition-all duration-300"
+  >
+    <div class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 rounded-full bg-charcoal/85 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/70">
+      <a
+        href="#work"
+        class="dock-item px-3.5 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-studioWhite hover:bg-white/10"
+      >
+        Work
+      </a>
+      <a
+        href="#process"
+        class="dock-item px-3.5 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-gold hover:bg-white/10"
+      >
+        Process
+      </a>
+      <a
+        href="#pricing"
+        class="dock-item px-3.5 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-studioWhite hover:bg-white/10"
+      >
+        Pricing
+      </a>
+      <a
+        href="#brief-builder"
+        class="dock-item px-4 py-1.5 rounded-full bg-gold text-obsidian text-xs font-semibold hover:bg-goldLight shadow-md shadow-gold/20"
+      >
+        Start Brief &rarr;
+      </a>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       8. CLEAN FOOTER (PERSONA DIGITAL • PUNE, INDIA)
   ====================================================================== -->
   <footer class="bg-obsidian text-studioWhite py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -1143,14 +1266,14 @@
   </footer>
 
   <!-- =====================================================================
-       8. JAVASCRIPT: 60FPS 3D-SHADED BUILDERS CANVAS, PRICING & BRIEF SYNC
+       9. JAVASCRIPT: 60FPS LITTLE HEROES, THREE.JS PD ARTIFACT, 3D TILT,
+          SCROLL CHOREOGRAPHY, LAYER INSPECTOR & BRIEF BUILDER
   ====================================================================== -->
   <script>
     // =====================================================================
     // CONFIGURATION: Replace '919999999999' with Digvijay's real WhatsApp number
-    // (Country code + 10-digit number, no '+' or spaces)
     // =====================================================================
-    const DIGVIJAY_WHATSAPP_NUMBER = '919921161734';
+    const DIGVIJAY_WHATSAPP_NUMBER = '919999999999';
 
     // =====================================================================
     // 1. MOBILE NAVIGATION
@@ -1186,20 +1309,17 @@
       let width = 0;
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let isPaused = false;
       let lastTime = performance.now();
       let hoveredBuilder = null;
       let forcedBubbleBuilder = null;
       let forcedBubbleTimer = null;
 
-      // Dynamic layout anchors measured from DOM elements
       let anchors = {
         personBox: { x: 260, y: 180, w: 150, h: 65 },
         ctaBox: { x: 120, y: 420, w: 360, h: 56 },
         cardBox: { x: 640, y: 120, w: 420, h: 370 }
       };
 
-      // Physics particles (gold welding sparks) & dropped idea blocks
       const sparks = [];
       const ideaBlocks = [];
 
@@ -1211,30 +1331,15 @@
 
         if (personEl) {
           const r = personEl.getBoundingClientRect();
-          anchors.personBox = {
-            x: r.left - heroRect.left,
-            y: r.top - heroRect.top,
-            w: r.width,
-            h: r.height
-          };
+          anchors.personBox = { x: r.left - heroRect.left, y: r.top - heroRect.top, w: r.width, h: r.height };
         }
         if (ctaEl) {
           const r = ctaEl.getBoundingClientRect();
-          anchors.ctaBox = {
-            x: r.left - heroRect.left,
-            y: r.top - heroRect.top,
-            w: r.width,
-            h: r.height
-          };
+          anchors.ctaBox = { x: r.left - heroRect.left, y: r.top - heroRect.top, w: r.width, h: r.height };
         }
         if (cardEl) {
           const r = cardEl.getBoundingClientRect();
-          anchors.cardBox = {
-            x: r.left - heroRect.left,
-            y: r.top - heroRect.top,
-            w: r.width,
-            h: r.height
-          };
+          anchors.cardBox = { x: r.left - heroRect.left, y: r.top - heroRect.top, w: r.width, h: r.height };
         }
       }
 
@@ -1249,7 +1354,6 @@
         updateDomAnchors();
       }
 
-      // Emit glowing gold welding sparks with gravity
       function spawnSparks(x, y, count = 4, dirX = 0) {
         for (let i = 0; i < count; i++) {
           const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.9 + dirX * 0.35;
@@ -1266,7 +1370,6 @@
         }
       }
 
-      // Draw a 3D isometric gold-shaded cube
       function drawIsometricGoldCube(x, y, size, label = '') {
         const halfW = size * 0.88;
         const quarterH = size * 0.46;
@@ -1275,13 +1378,11 @@
         ctx.save();
         ctx.translate(x, y);
 
-        // Soft ambient ground shadow
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
         ctx.beginPath();
         ctx.ellipse(0, depthH + 3, halfW * 0.95, quarterH * 0.7, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Top face (Bright brushed gold)
         const topGrad = ctx.createLinearGradient(-halfW, -quarterH, halfW, quarterH);
         topGrad.addColorStop(0, '#F3DA7B');
         topGrad.addColorStop(1, '#D4AF37');
@@ -1294,7 +1395,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Left face (Warm mid-gold)
         const leftGrad = ctx.createLinearGradient(-halfW, 0, 0, depthH);
         leftGrad.addColorStop(0, '#C79F28');
         leftGrad.addColorStop(1, '#8C6D14');
@@ -1307,7 +1407,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Right face (Deep shadow bronze-gold)
         const rightGrad = ctx.createLinearGradient(0, quarterH, halfW, depthH);
         rightGrad.addColorStop(0, '#9A7819');
         rightGrad.addColorStop(1, '#58430A');
@@ -1320,7 +1419,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Crisp specular edge highlight
         ctx.strokeStyle = 'rgba(255, 245, 200, 0.55)';
         ctx.lineWidth = 0.9;
         ctx.beginPath();
@@ -1341,7 +1439,6 @@
         ctx.restore();
       }
 
-      // Draw a 3D-shaded articulated miniature builder
       function draw3DBuilder(b, time) {
         const scale = b.scale || 1;
         const walkPhase = b.isMoving ? time * 9.5 + b.phaseOffset : 0;
@@ -1352,7 +1449,6 @@
         ctx.save();
         ctx.translate(b.x, b.y);
 
-        // 1. Soft radial contact shadow on the hero surface
         const shadowGrad = ctx.createRadialGradient(0, 2, 1, 0, 2, 20 * scale);
         shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.65)');
         shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -1361,11 +1457,9 @@
         ctx.ellipse(0, 2, 18 * scale, 6.5 * scale, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Apply facing direction and vertical walk bob
         ctx.scale(b.facing * scale, scale);
         ctx.translate(0, -bob);
 
-        // Helper for rounded capsule limb with 3D cylindrical shading
         function drawCapsule(x1, y1, x2, y2, radius, colorLight, colorDark) {
           const dx = x2 - x1;
           const dy = y2 - y1;
@@ -1385,19 +1479,18 @@
           ctx.restore();
         }
 
-        // 2. Back Leg + Boot
+        // Back Leg + Boot
         ctx.save();
         ctx.translate(-2, -16);
         ctx.rotate(-legSwing);
         drawCapsule(0, 0, 0, 12, 3.6, '#2D3039', '#121317');
-        // Boot
         ctx.fillStyle = '#18191E';
         ctx.beginPath();
         ctx.roundRect(-3.5, 10, 9.5, 5, 2.5);
         ctx.fill();
         ctx.restore();
 
-        // 3. Back Arm (if carrying blocks, raised overhead)
+        // Back Arm
         ctx.save();
         ctx.translate(-3, -31);
         if (b.role === 'hauler' && b.carryingCount > 0) {
@@ -1409,7 +1502,7 @@
         }
         ctx.restore();
 
-        // 4. 3D-Shaded Charcoal Torso & Gold Safety Harness
+        // Torso & Gold Safety Harness
         const torsoGrad = ctx.createLinearGradient(-9, -34, 9, -15);
         torsoGrad.addColorStop(0, '#363A45');
         torsoGrad.addColorStop(0.55, '#1E2027');
@@ -1419,7 +1512,6 @@
         ctx.roundRect(-8.5, -34, 17, 19, 6);
         ctx.fill();
 
-        // Metallic Gold Toolbelt & Buckle
         ctx.fillStyle = '#111216';
         ctx.fillRect(-8.5, -19, 17, 3.5);
         ctx.fillStyle = '#E5C65C';
@@ -1427,7 +1519,6 @@
         ctx.roundRect(1, -19.5, 5, 4.5, 1);
         ctx.fill();
 
-        // Gold Reflective Vest Straps
         ctx.strokeStyle = '#D4AF37';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -1437,7 +1528,7 @@
         ctx.lineTo(4, -19);
         ctx.stroke();
 
-        // 5. Front Leg + Boot
+        // Front Leg + Boot
         ctx.save();
         ctx.translate(2, -16);
         ctx.rotate(legSwing);
@@ -1446,12 +1537,11 @@
         ctx.beginPath();
         ctx.roundRect(-3.5, 10, 10, 5.2, 2.5);
         ctx.fill();
-        // Gold toe-cap glint
         ctx.fillStyle = '#D4AF37';
         ctx.fillRect(3.5, 11.5, 2.5, 2.5);
         ctx.restore();
 
-        // 6. 3D Sphere-Lit Head
+        // Sphere-Lit Head
         const headGrad = ctx.createRadialGradient(2.5, -42, 1.5, 0, -40, 8);
         headGrad.addColorStop(0, '#F5E4D3');
         headGrad.addColorStop(0.7, '#C9AE96');
@@ -1461,13 +1551,12 @@
         ctx.arc(0, -40.5, 6.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Eye & subtle brow
         ctx.fillStyle = '#0B0B0D';
         ctx.beginPath();
         ctx.arc(3.5, -40.8, 1.15, 0, Math.PI * 2);
         ctx.fill();
 
-        // 7. Brushed Gold 3D Hardhat with Specular Highlight
+        // Brushed Gold Hardhat
         const hatGrad = ctx.createLinearGradient(-8, -50, 8, -42);
         hatGrad.addColorStop(0, '#F7E18B');
         hatGrad.addColorStop(0.5, '#D4AF37');
@@ -1478,13 +1567,12 @@
         ctx.closePath();
         ctx.fill();
 
-        // Hardhat Brim
         ctx.fillStyle = '#E5C65C';
         ctx.beginPath();
         ctx.roundRect(-8.5, -44.2, 18.5, 2.6, 1.3);
         ctx.fill();
 
-        // 8. Front Arm + Tool (Wrench / Torch / Blueprint / Carrying Cubes)
+        // Front Arm + Tool
         ctx.save();
         ctx.translate(2.5, -31);
 
@@ -1493,7 +1581,6 @@
           ctx.rotate(workSwing);
           drawCapsule(0, 0, 0, 11, 3, '#454957', '#1C1E24');
 
-          // Metallic Wrench / Torch in hand
           ctx.translate(0, 10.5);
           ctx.rotate(0.4);
           const wrenchGrad = ctx.createLinearGradient(-2, 0, 14, 0);
@@ -1504,7 +1591,6 @@
           ctx.beginPath();
           ctx.roundRect(-1.5, -1.5, 14, 3, 1.2);
           ctx.fill();
-          // Wrench jaw
           ctx.beginPath();
           ctx.arc(12.5, 0, 3.4, 0, Math.PI * 2);
           ctx.fill();
@@ -1519,7 +1605,6 @@
           const waveAngle = b.isWaving ? -2.3 + Math.sin(time * 14) * 0.45 : armSwing - 0.35;
           ctx.rotate(waveAngle);
           drawCapsule(0, 0, 0, 11, 3, '#454957', '#1C1E24');
-          // Rolled gold-trimmed blueprint scroll
           if (!b.isWaving) {
             ctx.fillStyle = '#FAF9F6';
             ctx.beginPath();
@@ -1531,10 +1616,9 @@
         }
         ctx.restore();
 
-        // 9. Stacked 3D Gold Isometric UI Cubes carried overhead by Builder 2
         if (b.role === 'hauler' && b.carryingCount > 0) {
           ctx.save();
-          ctx.scale(b.facing, 1); // Keep isometric lighting consistent
+          ctx.scale(b.facing, 1);
           for (let c = 0; c < b.carryingCount; c++) {
             drawIsometricGoldCube(0, -56 - c * 10, 9.5);
           }
@@ -1544,9 +1628,8 @@
         ctx.restore();
       }
 
-      // Draw Sleek Brushed-Gold & Bronze Tower Crane mounted on Live Studio Workshop card
       function drawTowerCrane(time) {
-        if (width < 640) return; // Clean mobile view
+        if (width < 640) return;
         const card = anchors.cardBox;
         const baseX = card.x + card.w - 44;
         const baseY = card.y + 4;
@@ -1556,7 +1639,6 @@
 
         ctx.save();
 
-        // Base mounting plate anchored on top-right edge of card
         ctx.fillStyle = '#1E2025';
         ctx.strokeStyle = '#D4AF37';
         ctx.lineWidth = 1.4;
@@ -1565,7 +1647,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Lattice Mast (Bronze & Gold gradient)
         const mastGrad = ctx.createLinearGradient(baseX - 6, baseY - mastHeight, baseX + 6, baseY);
         mastGrad.addColorStop(0, '#E5C65C');
         mastGrad.addColorStop(0.5, '#B38B22');
@@ -1574,7 +1655,6 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(baseX - 5, baseY - mastHeight, 10, mastHeight - 4);
 
-        // Cross-bracing lattice lines
         ctx.lineWidth = 1.1;
         for (let y = baseY - 14; y > baseY - mastHeight + 6; y -= 12) {
           ctx.beginPath();
@@ -1585,11 +1665,9 @@
           ctx.stroke();
         }
 
-        // Swinging Jib Arm Assembly
         ctx.translate(baseX, baseY - mastHeight);
         ctx.rotate(jibAngle);
 
-        // Apex Peak
         ctx.fillStyle = '#D4AF37';
         ctx.beginPath();
         ctx.moveTo(-6, 0);
@@ -1598,7 +1676,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Main Horizontal Jib (extends left over card) + Counter-Jib (right)
         const jibGrad = ctx.createLinearGradient(-125, 0, 38, 0);
         jibGrad.addColorStop(0, '#F3DA7B');
         jibGrad.addColorStop(0.6, '#D4AF37');
@@ -1608,7 +1685,6 @@
         ctx.roundRect(-126, -3, 164, 5, 2);
         ctx.fill();
 
-        // Guy-wires from apex to jib tips
         ctx.strokeStyle = 'rgba(229, 198, 92, 0.65)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1618,7 +1694,6 @@
         ctx.lineTo(34, -2);
         ctx.stroke();
 
-        // Bronze Counterweight on right tail
         ctx.fillStyle = '#2B2D36';
         ctx.strokeStyle = '#D4AF37';
         ctx.lineWidth = 1.2;
@@ -1627,9 +1702,8 @@
         ctx.fill();
         ctx.stroke();
 
-        // Trolley & Hoisting Cable on left boom
         const trolleyX = -96 + Math.cos(time * 0.7) * 14;
-        const cableLen = 28 + hoistOffset;
+        const cableLen = 26 + hoistOffset;
 
         ctx.fillStyle = '#FAF9F6';
         ctx.fillRect(trolleyX - 4, 1, 8, 4);
@@ -1641,7 +1715,6 @@
         ctx.lineTo(trolleyX, 5 + cableLen);
         ctx.stroke();
 
-        // Glowing Suspended Gold Beam
         const beamY = 5 + cableLen;
         ctx.shadowColor = 'rgba(212, 175, 55, 0.75)';
         ctx.shadowBlur = 12;
@@ -1658,12 +1731,10 @@
         ctx.restore();
       }
 
-      // 4 Autonomous Free-Roaming Builders
       const builders = [
         {
           id: 'welder',
           role: 'welder',
-          name: 'Headline Polisher',
           x: 240,
           y: 235,
           facing: 1,
@@ -1678,7 +1749,6 @@
         {
           id: 'hauler',
           role: 'hauler',
-          name: 'Block Hauler',
           x: 70,
           y: 445,
           facing: 1,
@@ -1693,7 +1763,6 @@
         {
           id: 'climber',
           role: 'climber',
-          name: 'Workshop Mechanic',
           x: 650,
           y: 120,
           facing: 1,
@@ -1709,7 +1778,6 @@
         {
           id: 'inspector',
           role: 'inspector',
-          name: 'Site Architect',
           x: 520,
           y: 515,
           facing: -1,
@@ -1725,7 +1793,6 @@
       ];
 
       function updateBuilders(dt) {
-        // 1. Builder 1: Patrols near the 'person' headline & emits falling gold sparks
         const b1 = builders[0];
         const pBox = anchors.personBox;
         const target1X = pBox.x + pBox.w * 0.5 + Math.sin(performance.now() * 0.0009) * (pBox.w * 0.55 + 24);
@@ -1756,7 +1823,6 @@
           }
         }
 
-        // 2. Builder 2: Walks between left margin & CTA buttons carrying 3D isometric gold cubes
         const b2 = builders[1];
         const leftBound = Math.max(36, anchors.ctaBox.x - 42);
         const rightBound = Math.min(width - 40, anchors.ctaBox.x + anchors.ctaBox.w + 26);
@@ -1776,7 +1842,6 @@
             b2.x = rightBound;
             b2.dir = -1;
             b2.pauseTimer = 0.9;
-            // Set down a cube near the CTA button!
             if (b2.carryingCount > 0) {
               b2.carryingCount--;
               ideaBlocks.push({
@@ -1791,11 +1856,10 @@
             b2.x = leftBound;
             b2.dir = 1;
             b2.pauseTimer = 0.8;
-            b2.carryingCount = 2; // Pick up fresh stack of gold cubes
+            b2.carryingCount = 2;
           }
         }
 
-        // 3. Builder 3: Climbs & walks along top/left edges of LIVE STUDIO WORKSHOP card tightening bolts
         const b3 = builders[2];
         const cBox = anchors.cardBox;
         if (width >= 640) {
@@ -1812,7 +1876,6 @@
             b3.isWorking = false;
             b3.isMoving = true;
             b3.edgeProgress = (b3.edgeProgress + dt * 0.11) % 1;
-            // Smooth patrol across top edge of the card (from left corner to crane base)
             const pingPong = b3.edgeProgress < 0.5 ? b3.edgeProgress * 2 : (1 - b3.edgeProgress) * 2;
             const prevX = b3.x;
             b3.x = cBox.x + 28 + pingPong * (cBox.w - 115);
@@ -1824,13 +1887,11 @@
             }
           }
         } else {
-          // On narrow mobile screens, patrol near top-right badge area
           b3.x = width - 70 + Math.sin(performance.now() * 0.001) * 28;
-          b3.y = 95;
+          b3.y = 75;
           b3.isMoving = true;
         }
 
-        // 4. Builder 4: Roams the lower Hero floor, inspects blueprints & reacts to dropped idea blocks
         const b4 = builders[3];
         if (b4.waveTimer > 0) {
           b4.waveTimer -= dt;
@@ -1838,7 +1899,6 @@
           b4.isMoving = false;
         } else {
           b4.isWaving = false;
-          // If user dropped an idea block, walk toward it!
           const latestBlock = ideaBlocks[ideaBlocks.length - 1];
           if (latestBlock && latestBlock.life > 5.0) {
             b4.targetX = Math.max(40, Math.min(width - 40, latestBlock.x - 24));
@@ -1866,19 +1926,15 @@
       }
 
       function updateParticlesAndBlocks(dt) {
-        // Sparks with gravity
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
           s.x += s.vx * dt;
           s.y += s.vy * dt;
-          s.vy += 210 * dt; // Gravity
+          s.vy += 210 * dt;
           s.life -= dt;
-          if (s.life <= 0) {
-            sparks.splice(i, 1);
-          }
+          if (s.life <= 0) sparks.splice(i, 1);
         }
 
-        // Dropped 3D idea blocks
         for (let i = ideaBlocks.length - 1; i >= 0; i--) {
           const blk = ideaBlocks[i];
           if (blk.vy !== 0) {
@@ -1891,9 +1947,7 @@
             }
           }
           blk.life -= dt;
-          if (blk.life <= 0) {
-            ideaBlocks.splice(i, 1);
-          }
+          if (blk.life <= 0) ideaBlocks.splice(i, 1);
         }
       }
 
@@ -1902,14 +1956,12 @@
         lastTime = now;
         const timeSec = now / 1000;
 
-        if (!isPaused) {
-          updateBuilders(dt);
-          updateParticlesAndBlocks(dt);
-        }
+        updateDomAnchors();
+        updateBuilders(dt);
+        updateParticlesAndBlocks(dt);
 
         ctx.clearRect(0, 0, width, height);
 
-        // 1. Render dropped 3D gold idea blocks
         for (const blk of ideaBlocks) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, blk.life * 0.8);
@@ -1917,16 +1969,13 @@
           ctx.restore();
         }
 
-        // 2. Render mounted Tower Crane on top-right of Live Studio Workshop card
         drawTowerCrane(timeSec);
 
-        // 3. Render all 4 free-roaming 3D builders sorted by Y depth
         const sortedBuilders = [...builders].sort((a, b) => a.y - b.y);
         for (const b of sortedBuilders) {
           draw3DBuilder(b, timeSec);
         }
 
-        // 4. Render glowing gold sparks
         for (const s of sparks) {
           const alpha = Math.max(0, s.life / s.maxLife);
           ctx.save();
@@ -1939,7 +1988,6 @@
           ctx.restore();
         }
 
-        // 5. Update glassmorphism speech bubble position if active
         const activeSpeaker = forcedBubbleBuilder || hoveredBuilder;
         if (activeSpeaker) {
           bubbleEl.classList.remove('hidden');
@@ -1953,7 +2001,6 @@
         requestAnimationFrame(renderScene);
       }
 
-      // Hover detection over the Hero section without blocking buttons
       heroSection.addEventListener('mousemove', (e) => {
         const rect = heroSection.getBoundingClientRect();
         const mx = e.clientX - rect.left;
@@ -1973,7 +2020,6 @@
         hoveredBuilder = null;
       });
 
-      // Click anywhere on Hero backdrop (ignoring buttons/links) to drop a 3D gold idea block
       const ideaLabels = ['New Page', 'Weekly Edit', '60fps UI', 'SEO Boost', 'Case Study'];
       let ideaCounter = 0;
 
@@ -1983,22 +2029,18 @@
         const cx = Math.max(36, Math.min(width - 36, e.clientX - rect.left));
         const cy = Math.max(60, Math.min(height - 24, e.clientY - rect.top));
 
-        // Check if user clicked directly on a builder
         for (const b of builders) {
           if (Math.hypot(cx - b.x, cy - (b.y - 24)) < 40) {
             b.waveTimer = 1.5;
             b.workTimer = 1.5;
             forcedBubbleBuilder = b;
             clearTimeout(forcedBubbleTimer);
-            forcedBubbleTimer = setTimeout(() => {
-              forcedBubbleBuilder = null;
-            }, 2600);
+            forcedBubbleTimer = setTimeout(() => { forcedBubbleBuilder = null; }, 2600);
             spawnSparks(b.x, b.y - 28, 7, b.facing);
             return;
           }
         }
 
-        // Otherwise drop a 3D gold idea block that drops onto the surface and attracts the crew
         const label = ideaLabels[ideaCounter % ideaLabels.length];
         ideaCounter++;
         if (ideaBlocks.length >= 5) ideaBlocks.shift();
@@ -2012,7 +2054,6 @@
           label
         });
 
-        // Have Site Architect wave and walk toward the new block
         const architect = builders[3];
         architect.message = `Building "${label}"!`;
         forcedBubbleBuilder = architect;
@@ -2023,21 +2064,6 @@
         }, 2500);
       });
 
-      // Expose toggle pause function globally
-      window.toggleCrewPause = function (e) {
-        if (e) e.stopPropagation();
-        isPaused = !isPaused;
-        const dot = document.getElementById('crewStatusDot');
-        const label = document.getElementById('crewStatusLabel');
-        if (isPaused) {
-          dot.className = 'w-2 h-2 rounded-full bg-white/40';
-          label.textContent = 'Pause Crew';
-        } else {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          label.textContent = 'Crew Active';
-        }
-      };
-
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', () => {
         resizeCanvas();
@@ -2047,31 +2073,111 @@
     })();
 
     // =====================================================================
-    // 3. SELECTED WORK PREVIEW / ARCHITECTURE TABS
+    // 3. 3D MAGNETIC TILT & BRUSHED-GOLD SPECULAR SHEEN ON CARDS
+    // =====================================================================
+    (function init3DMagneticTilt() {
+      const MAX_TILT = 5.5; // Restrained ±5.5deg so cards feel heavy & machined
+
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty('--sheen-x', `${x}px`);
+          card.style.setProperty('--sheen-y', `${y}px`);
+
+          const normX = (x / rect.width) - 0.5;
+          const normY = (y / rect.height) - 0.5;
+          const rotateY = normX * (MAX_TILT * 2);
+          const rotateX = -normY * (MAX_TILT * 2);
+
+          card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    })();
+
+    // =====================================================================
+    // 6. SCROLL-SCRUBBED 3D ISOMETRIC PERSPECTIVE CHOREOGRAPHY + SMART DOCK
+    // =====================================================================
+    (function initScrollChoreography() {
+      const entries = document.querySelectorAll('.scroll-3d-entry');
+      const dock = document.getElementById('floatingDock');
+      const briefSection = document.getElementById('brief-builder');
+
+      function onScrollFrame() {
+        const vh = window.innerHeight || 800;
+
+        entries.forEach((el, idx) => {
+          // Skip overriding transform if user is actively hovering the card
+          if (el.matches(':hover')) return;
+          const rect = el.getBoundingClientRect();
+          // Progress from 0 (just entering bottom) to 1 (settled into upper-mid viewport)
+          const raw = (vh * 0.94 - rect.top) / (vh * 0.42);
+          const progress = Math.max(0, Math.min(1, raw));
+          const ease = 1 - Math.pow(1 - progress, 3);
+
+          const dir = idx % 2 === 0 ? -1 : 1;
+          const rotX = (1 - ease) * 7.5;
+          const rotY = (1 - ease) * 5.5 * dir;
+          const transY = (1 - ease) * 24;
+
+          if (progress < 0.995) {
+            el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(${transY.toFixed(1)}px)`;
+            el.style.opacity = `${0.55 + ease * 0.45}`;
+          } else if (!el.dataset.settled) {
+            el.dataset.settled = '1';
+            el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            el.style.opacity = '1';
+          }
+        });
+
+        // Auto-hide Floating Dock when Project Brief Builder form is in view
+        if (dock && briefSection) {
+          const briefRect = briefSection.getBoundingClientRect();
+          const hideDock = briefRect.top < vh * 0.65 && briefRect.bottom > 120;
+          dock.style.opacity = hideDock ? '0' : '1';
+          dock.style.pointerEvents = hideDock ? 'none' : 'auto';
+          dock.style.transform = hideDock ? 'translate(-50%, 16px)' : 'translate(-50%, 0px)';
+        }
+      }
+
+      window.addEventListener('scroll', () => requestAnimationFrame(onScrollFrame), { passive: true });
+      window.addEventListener('load', onScrollFrame);
+      onScrollFrame();
+    })();
+
+    // =====================================================================
+    // 7. SELECTED WORK VISUAL PREVIEW / 3D LAYERS INSPECTOR TOGGLE
     // =====================================================================
     function switchProjectTab(projectKey, tabName, clickedBtn) {
       const visualEl = document.getElementById(`${projectKey}-visual`);
-      const highlightsEl = document.getElementById(`${projectKey}-highlights`);
+      const layersEl = document.getElementById(`${projectKey}-layers`);
 
       if (tabName === 'visual') {
         visualEl.classList.remove('hidden');
-        highlightsEl.classList.add('hidden');
+        layersEl.classList.add('hidden');
       } else {
         visualEl.classList.add('hidden');
-        highlightsEl.classList.remove('hidden');
+        layersEl.classList.remove('hidden');
       }
 
       document.querySelectorAll(`.${projectKey}-tab`).forEach(btn => {
         btn.classList.remove('bg-gold', 'text-obsidian');
-        btn.classList.add('bg-white/10', 'text-white/75');
+        btn.classList.add('bg-white/10', 'text-white/80');
       });
 
-      clickedBtn.classList.remove('bg-white/10', 'text-white/75');
+      clickedBtn.classList.remove('bg-white/10', 'text-white/80');
       clickedBtn.classList.add('bg-gold', 'text-obsidian');
     }
 
     // =====================================================================
-    // 4. PRICING & RETAINERS TABS + CURRENCY SWITCH
+    // 8. PRICING & RETAINERS TABS + CURRENCY SWITCH
     // =====================================================================
     function switchPricingTab(mode) {
       const tabOneTime = document.getElementById('tabOneTime');
@@ -2114,7 +2220,7 @@
     }
 
     // =====================================================================
-    // 5. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER
+    // 9. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER
     // =====================================================================
     const briefState = {
       planName: 'Business Growth Landing Page',
@@ -2163,7 +2269,6 @@
       renderLiveBrief();
     }
 
-    // Triggered when clicking "Select Plan" on any One-Time or Monthly card
     function selectPlan(planName, planPrice, suggestedTimeline) {
       setBriefPlan(planName, planPrice);
       if (suggestedTimeline) {
@@ -2214,7 +2319,6 @@
       document.body.removeChild(tempArea);
     }
 
-    // Initialize brief preview on load
     window.addEventListener('DOMContentLoaded', () => {
       renderLiveBrief();
     });
