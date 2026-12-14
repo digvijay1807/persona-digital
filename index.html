@@ -357,7 +357,7 @@
   </section>
 
   <!-- =====================================================================
-       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0 + 4 LIVE BUILDS)
+       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0 + 5 LIVE BUILDS)
   ====================================================================== -->
   <section id="work" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -375,8 +375,7 @@
         </p>
       </div>
 
-      <!-- 2x2 Grid of 4 Live Builds -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 tilt-stage">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 tilt-stage">
 
         <!-- PROJECT 1: SOHAM AKHADE -->
         <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
@@ -802,6 +801,113 @@
               class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-obsidian text-studioWhite text-xs sm:text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
             >
               <span>Visit Live Site &#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: INTERIOR SAMPLE WEBSITE -->
+        <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-6 shadow-lg">
+              <div class="px-3.5 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-gold/75"></span>
+                </div>
+                <span class="text-[10px] font-mono text-white/55 truncate">
+                  interior-sample-website.pages.dev
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#171511] via-[#0B0B0D] to-[#181512]">
+                <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('interior', 'visual', this)"
+                    class="interior-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-gold text-obsidian transition cursor-pointer"
+                  >
+                    Visual Preview
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('interior', 'layers', this)"
+                    class="interior-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-white/80 hover:text-white transition cursor-pointer"
+                  >
+                    <span class="text-gold">&#9670;</span>
+                    <span>Inspect in 3D Layers</span>
+                  </button>
+                </div>
+
+                <div id="interior-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-4 min-h-[200px] flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[9px] tracking-widest uppercase text-gold font-semibold">Interior Design &amp; Decor</span>
+                    <span class="font-mono text-[9px] px-2 py-0.5 rounded bg-white/10 text-white/75">Visual Showcase</span>
+                  </div>
+                  <div class="my-3">
+                    <p class="font-serif text-2xl text-studioWhite leading-tight">Interior Studio Sample</p>
+                    <p class="text-xs text-white/60 mt-1">Residential &amp; Commercial Spaces &bull; Consultation Inquiries</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono text-[10px] text-white/60">
+                    <span>Cloudflare Pages</span>
+                    <span class="text-gold">Project Gallery &rarr;</span>
+                  </div>
+                </div>
+
+                <div id="interior-layers" class="hidden fade-in layer-stack-scene layers-exploded py-1.5 px-0.5 space-y-2">
+                  <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-gold mb-0.5">
+                      <span>LAYER 03 &bull; EDGE DELIVERY</span>
+                      <span>Pages</span>
+                    </div>
+                    <p class="text-white/85">Fast gallery and studio pages served via Cloudflare Pages.</p>
+                  </div>
+                  <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-goldLight mb-0.5">
+                      <span>LAYER 02 &bull; CLIENT CONSULTATION FLOW</span>
+                      <span>WhatsApp</span>
+                    </div>
+                    <p class="text-white/80">Designed to turn home &amp; office project browsers into inquiries.</p>
+                  </div>
+                  <div class="layer-plane layer-plane-1 rounded-xl bg-obsidian/90 border border-white/20 p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-white/60 mb-0.5">
+                      <span>LAYER 01 &bull; EDITORIAL SPATIAL LAYOUT</span>
+                      <span>Responsive</span>
+                    </div>
+                    <p class="text-white/70">Structured visual showcase highlighting interiors, layouts, and craft.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tilt-pop inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/35 text-obsidian font-mono text-[11px] font-semibold mb-3">
+              Interior Design Studio &bull; Portfolio Concept
+            </div>
+            <h3 class="font-serif text-2xl text-obsidian mb-2.5 leading-snug">
+              Interior Studio Sample — Spaces &amp; Design Showcase
+            </h3>
+            <p class="text-sm text-obsidian/70 leading-relaxed mb-5">
+              A live interior design website sample built to present spaces, design philosophy, and consultation actions clearly for homeowners and studio clients.
+            </p>
+          </div>
+
+          <div class="tilt-pop">
+            <div class="flex flex-wrap gap-1.5 mb-5 font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Studio Showcase</span>
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Lead Capture</span>
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Cloudflare Pages</span>
+            </div>
+
+            <a
+              href="https://interior-sample-website.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-obsidian text-studioWhite text-xs sm:text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
+            >
+              <span>Visit Interior Sample &#8599;</span>
             </a>
           </div>
         </article>
