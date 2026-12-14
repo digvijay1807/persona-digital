@@ -195,7 +195,6 @@
   ====================================================================== -->
   <header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Wordmark -->
       <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
         <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block transition-transform duration-300 group-hover:scale-125"></span>
         <span class="font-serif text-xl sm:text-2xl tracking-tight text-studioWhite">
@@ -203,7 +202,6 @@
         </span>
       </a>
 
-      <!-- Center Section Links -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-white/75">
         <a href="#work" class="nav-link hover:text-studioWhite">Selected Work</a>
         <a href="#process" class="nav-link hover:text-studioWhite">Process</a>
@@ -211,7 +209,6 @@
         <a href="#brief-builder" class="nav-link hover:text-studioWhite">Project Brief</a>
       </nav>
 
-      <!-- Right CTA & Mobile Toggle -->
       <div class="flex items-center gap-3">
         <a
           href="#brief-builder"
@@ -223,7 +220,6 @@
           </svg>
         </a>
 
-        <!-- Mobile Menu Button -->
         <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition">
           <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -235,7 +231,6 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-5 space-y-3">
       <a href="#work" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">Selected Work</a>
       <a href="#process" onclick="closeMobileMenu()" class="block text-base font-medium text-white/85 hover:text-gold py-1.5">Process</a>
@@ -245,22 +240,19 @@
   </header>
 
   <!-- =====================================================================
-       2. HERO SECTION + FULL-CANVAS 3D-SHADED "LITTLE HEROES" + HOTSPOTS + 3D PD ARTIFACT
+       2. HERO SECTION + FULL-CANVAS 3D-SHADED "LITTLE HEROES" + TOWER CRANE
   ====================================================================== -->
   <section id="home" class="relative bg-obsidian grain-overlay pt-12 pb-24 sm:pt-16 sm:pb-32 border-b border-white/10 overflow-hidden select-none">
-    <!-- Ambient Gold Glow -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div class="absolute -top-32 left-1/3 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-gold/10 blur-[135px]"></div>
     </div>
 
-    <!-- FULL-HERO 60FPS HTML5 CANVAS FOR FREE-ROAMING 3D-SHADED BUILDERS & TOWER CRANE -->
     <canvas
       id="heroCrewCanvas"
       class="pointer-events-none absolute inset-0 w-full h-full z-20"
       aria-hidden="true"
     ></canvas>
 
-    <!-- GLASSMORPHISM SPEECH BUBBLE (Tracks hovered/clicked builder) -->
     <div
       id="crewGlassBubble"
       class="pointer-events-none hidden absolute z-30 -translate-x-1/2 -translate-y-full px-3.5 py-1.5 rounded-full bg-charcoal/95 backdrop-blur-md border border-gold/60 text-studioWhite text-[11px] sm:text-xs font-mono shadow-xl shadow-black/50 flex items-center gap-2 whitespace-nowrap transition-opacity duration-200"
@@ -269,9 +261,7 @@
       <span id="crewGlassBubbleText">Polishing mobile 60fps...</span>
     </div>
 
-    <!-- HERO CONTENT CONTAINER -->
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Top Studio Eyebrow -->
       <div class="mb-6 sm:mb-8">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03]">
           <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
@@ -281,9 +271,7 @@
         </div>
       </div>
 
-      <!-- Main 12-Column Hero Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <!-- Left 7 Columns: Editorial Headline & CTAs -->
         <div class="lg:col-span-7">
           <h1 id="heroHeadline" class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.07] tracking-editorial text-studioWhite mb-6">
             Websites that feel like a <span id="heroPersonWord" class="italic text-gold">person</span>, not a template.
@@ -293,7 +281,6 @@
             We design, launch, and continuously evolve high-craft personal portfolios and conversion-focused business websites—so you can focus on running your business while our crew keeps your site sharp every week.
           </p>
 
-          <!-- Primary & Secondary CTAs -->
           <div id="heroCtaGroup" class="relative z-30 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <a
               id="primaryHeroCta"
@@ -313,17 +300,14 @@
             </a>
           </div>
 
-          <!-- Interactive Hint -->
           <p class="mt-6 font-mono text-[11px] text-white/45 flex items-center gap-2">
             <span class="text-gold">&#10022;</span>
             <span>Click anywhere on the dark backdrop to drop a 3D gold idea block for the crew.</span>
           </p>
         </div>
 
-        <!-- Right 5 Columns: LIVE STUDIO WORKSHOP Card -->
         <div class="lg:col-span-5 mt-4 lg:mt-0 tilt-stage">
           <div id="liveWorkshopCard" class="tilt-card relative rounded-3xl border border-white/15 bg-charcoal/90 backdrop-blur-sm p-6 sm:p-7 shadow-2xl">
-            <!-- Top Bar -->
             <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
@@ -335,7 +319,6 @@
               </span>
             </div>
 
-            <!-- Studio Proof Metrics -->
             <div class="space-y-3">
               <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
                 <div>
@@ -359,8 +342,8 @@
 
               <div class="p-3.5 rounded-2xl bg-obsidian/85 border border-white/10 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-[11px] text-white/55">Infrastructure &amp; Speed</p>
-                  <p class="font-serif text-lg sm:text-xl text-studioWhite">₹0 Hosting Retainers</p>
+                  <p class="text-[11px] text-white/55">Performance &amp; Speed</p>
+                  <p class="font-serif text-lg sm:text-xl text-studioWhite">Custom Edge Builds</p>
                 </div>
                 <span class="font-mono px-2.5 py-1 rounded-full bg-white/10 text-white/80 text-xs font-medium">
                   Cloudflare / Firebase
@@ -374,11 +357,10 @@
   </section>
 
   <!-- =====================================================================
-       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0 + 3D TILT + LAYER INSPECTOR)
+       3. SELECTED WORK SECTION (WARM ALABASTER #F5F4F0 + 4 LIVE BUILDS)
   ====================================================================== -->
   <section id="work" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div>
           <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-obsidian/60 block mb-3">
@@ -389,17 +371,16 @@
           </h2>
         </div>
         <p class="text-sm sm:text-base text-obsidian/70 max-w-md leading-relaxed">
-          Every project is custom-coded around the brand behind it. Click <strong class="text-obsidian">Inspect in 3D Layers</strong> on any build to see how we stack speed, 3D craft, and zero-cost hosting.
+          Every project is custom-coded around the brand behind it. Click <strong class="text-obsidian">Inspect in 3D Layers</strong> on any build to see how we stack motion, conversion, and edge delivery.
         </p>
       </div>
 
-      <!-- 3-Column Case Study & Concept Showcase -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 tilt-stage">
+      <!-- 2x2 Grid of 4 Live Builds -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 tilt-stage">
 
         <!-- PROJECT 1: SOHAM AKHADE -->
         <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
           <div>
-            <!-- Browser Mockup -->
             <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-6 shadow-lg">
               <div class="px-3.5 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -416,7 +397,6 @@
               </div>
 
               <div class="p-4 sm:p-5 bg-gradient-to-br from-[#121216] via-[#0B0B0D] to-[#171510]">
-                <!-- View Switcher + 3D Layers Trigger -->
                 <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
                   <button
                     type="button"
@@ -435,7 +415,6 @@
                   </button>
                 </div>
 
-                <!-- Standard Visual Preview -->
                 <div id="soham-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-4 min-h-[200px] flex flex-col justify-between">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-[9px] tracking-widest uppercase text-gold font-semibold">Digital Marketing Exec</span>
@@ -451,14 +430,13 @@
                   </div>
                 </div>
 
-                <!-- Exploded 3D Layer Inspector -->
                 <div id="soham-layers" class="hidden fade-in layer-stack-scene layers-exploded py-1.5 px-0.5 space-y-2">
                   <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-gold mb-0.5">
                       <span>LAYER 03 &bull; EDGE INFRASTRUCTURE</span>
-                      <span>₹0/mo</span>
+                      <span>Global CDN</span>
                     </div>
-                    <p class="text-white/85">Cloudflare Pages global CDN with instant asset caching &amp; SSL.</p>
+                    <p class="text-white/85">Cloudflare Pages edge delivery with instant asset caching &amp; SSL.</p>
                   </div>
                   <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-goldLight mb-0.5">
@@ -510,7 +488,6 @@
         <!-- PROJECT 2: JAYDEEP ELEVATORS -->
         <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
           <div>
-            <!-- Browser Mockup -->
             <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-6 shadow-lg">
               <div class="px-3.5 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -527,7 +504,6 @@
               </div>
 
               <div class="p-4 sm:p-5 bg-gradient-to-br from-[#141619] via-[#0B0B0D] to-[#161412]">
-                <!-- View Switcher + 3D Layers Trigger -->
                 <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
                   <button
                     type="button"
@@ -546,7 +522,6 @@
                   </button>
                 </div>
 
-                <!-- Standard Visual Preview -->
                 <div id="jaydeep-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-4 min-h-[200px] flex flex-col justify-between">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-[9px] tracking-widest uppercase text-gold font-semibold">24-Year Legacy Engineering</span>
@@ -562,7 +537,6 @@
                   </div>
                 </div>
 
-                <!-- Exploded 3D Layer Inspector -->
                 <div id="jaydeep-layers" class="hidden fade-in layer-stack-scene layers-exploded py-1.5 px-0.5 space-y-2">
                   <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-gold mb-0.5">
@@ -621,7 +595,6 @@
         <!-- PROJECT 3: BEARDO 3D SHOWCASE -->
         <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
           <div>
-            <!-- Browser Mockup -->
             <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-6 shadow-lg">
               <div class="px-3.5 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -638,7 +611,6 @@
               </div>
 
               <div class="p-4 sm:p-5 bg-gradient-to-br from-[#17130E] via-[#0B0B0D] to-[#191510]">
-                <!-- View Switcher + 3D Layers Trigger -->
                 <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
                   <button
                     type="button"
@@ -657,7 +629,6 @@
                   </button>
                 </div>
 
-                <!-- Standard Visual Preview -->
                 <div id="beardo-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-4 min-h-[200px] flex flex-col justify-between">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-[9px] tracking-widest uppercase text-gold font-semibold">Interactive 3D D2C Concept</span>
@@ -669,32 +640,31 @@
                   </div>
                   <div class="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono text-[10px] text-white/60">
                     <span>Cloudflare Workers Edge</span>
-                    <span class="text-gold">360° Product View &rarr;</span>
+                    <span class="text-gold">3D Product View &rarr;</span>
                   </div>
                 </div>
 
-                <!-- Exploded 3D Layer Inspector -->
                 <div id="beardo-layers" class="hidden fade-in layer-stack-scene layers-exploded py-1.5 px-0.5 space-y-2">
                   <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-gold mb-0.5">
                       <span>LAYER 03 &bull; WORKERS EDGE</span>
-                      <span>₹0/mo</span>
+                      <span>Sub-50ms</span>
                     </div>
-                    <p class="text-white/85">Deployed on Cloudflare Workers for sub-50ms global edge delivery.</p>
+                    <p class="text-white/85">Deployed on Cloudflare Workers for instant global edge response.</p>
                   </div>
                   <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-goldLight mb-0.5">
                       <span>LAYER 02 &bull; D2C CONVERSION FLOW</span>
                       <span>Interactive</span>
                     </div>
-                    <p class="text-white/80">High-contrast product storytelling engineered to boost add-to-cart intent.</p>
+                    <p class="text-white/80">High-contrast product presentation built to lift buyer engagement.</p>
                   </div>
                   <div class="layer-plane layer-plane-1 rounded-xl bg-obsidian/90 border border-white/20 p-2.5 text-[11px] text-white">
                     <div class="flex items-center justify-between font-mono text-[9px] text-white/60 mb-0.5">
                       <span>LAYER 01 &bull; REAL-TIME 3D STAGE</span>
                       <span>60fps</span>
                     </div>
-                    <p class="text-white/70">Interactive 3D product inspection with smooth studio lighting &amp; motion.</p>
+                    <p class="text-white/70">Interactive 3D product stage with studio lighting &amp; motion.</p>
                   </div>
                 </div>
               </div>
@@ -707,7 +677,7 @@
               Beardo 3D Showcase — Interactive D2C Product Concept
             </h3>
             <p class="text-sm text-obsidian/70 leading-relaxed mb-5">
-              An interactive 3D D2C product showcase built to turn static catalog browsing into an engaging, tactile brand experience—deployed on Cloudflare Workers for instant loading.
+              An interactive 3D D2C product showcase built to turn static catalog browsing into an engaging, tactile brand experience—deployed on Cloudflare Workers for fast loading.
             </p>
           </div>
 
@@ -725,6 +695,113 @@
               class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-obsidian text-studioWhite text-xs sm:text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
             >
               <span>Explore 3D Demo &#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: DIGVIJAY PORTFOLIO -->
+        <article class="tilt-card scroll-3d-entry project-card rounded-3xl border border-obsidian/12 bg-studioWhite p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="rounded-2xl border border-obsidian/15 bg-obsidian overflow-hidden mb-6 shadow-lg">
+              <div class="px-3.5 py-2.5 bg-slateCard border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-gold/75"></span>
+                </div>
+                <span class="text-[10px] font-mono text-white/55 truncate">
+                  digvijay-portfolio.pages.dev
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 bg-gradient-to-br from-[#121614] via-[#0B0B0D] to-[#171510]">
+                <div class="flex flex-wrap items-center gap-1.5 mb-3.5">
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('digvijay', 'visual', this)"
+                    class="digvijay-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-gold text-obsidian transition cursor-pointer"
+                  >
+                    Visual Preview
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchProjectTab('digvijay', 'layers', this)"
+                    class="digvijay-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-white/80 hover:text-white transition cursor-pointer"
+                  >
+                    <span class="text-gold">&#9670;</span>
+                    <span>Inspect in 3D Layers</span>
+                  </button>
+                </div>
+
+                <div id="digvijay-visual" class="fade-in rounded-xl border border-white/10 bg-black/50 p-4 min-h-[200px] flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[9px] tracking-widest uppercase text-gold font-semibold">Founder &amp; Full-Stack Engineer</span>
+                    <span class="font-mono text-[9px] px-2 py-0.5 rounded bg-white/10 text-white/75">Interactive</span>
+                  </div>
+                  <div class="my-3">
+                    <p class="font-serif text-2xl text-studioWhite leading-tight">Digvijay Bhapkar</p>
+                    <p class="text-xs text-white/60 mt-1">Full-Stack Systems &bull; Interactive Showcase &bull; Founder Profile</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2.5 border-t border-white/10 font-mono text-[10px] text-white/60">
+                    <span>Cloudflare Pages</span>
+                    <span class="text-gold">Portfolio &amp; Work &rarr;</span>
+                  </div>
+                </div>
+
+                <div id="digvijay-layers" class="hidden fade-in layer-stack-scene layers-exploded py-1.5 px-0.5 space-y-2">
+                  <div class="layer-plane layer-plane-3 rounded-xl bg-charcoal/95 border border-gold p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-gold mb-0.5">
+                      <span>LAYER 03 &bull; EDGE DEPLOYMENT</span>
+                      <span>Pages</span>
+                    </div>
+                    <p class="text-white/85">Fast static &amp; interactive delivery hosted on Cloudflare Pages.</p>
+                  </div>
+                  <div class="layer-plane layer-plane-2 rounded-xl bg-charcoal/90 border border-gold/60 p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-goldLight mb-0.5">
+                      <span>LAYER 02 &bull; PROJECT &amp; SYSTEM PROOF</span>
+                      <span>Full-Stack</span>
+                    </div>
+                    <p class="text-white/80">Structured engineering experience, builds, and analytical work.</p>
+                  </div>
+                  <div class="layer-plane layer-plane-1 rounded-xl bg-obsidian/90 border border-white/20 p-2.5 text-[11px] text-white">
+                    <div class="flex items-center justify-between font-mono text-[9px] text-white/60 mb-0.5">
+                      <span>LAYER 01 &bull; SPATIAL STORYTELLING</span>
+                      <span>60fps</span>
+                    </div>
+                    <p class="text-white/70">Custom interactive sequence designed to make personal credentials memorable.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tilt-pop inline-block px-3 py-1 rounded-full bg-obsidian/5 border border-obsidian/15 text-obsidian font-mono text-[11px] font-medium mb-3">
+              Founder Portfolio &bull; Full-Stack &amp; 3D
+            </div>
+            <h3 class="font-serif text-2xl text-obsidian mb-2.5 leading-snug">
+              Digvijay Bhapkar — Personal &amp; Engineering Portfolio
+            </h3>
+            <p class="text-sm text-obsidian/70 leading-relaxed mb-5">
+              Personal portfolio showcasing full-stack engineering, software architecture, and founder execution with an interactive, memorable presentation.
+            </p>
+          </div>
+
+          <div class="tilt-pop">
+            <div class="flex flex-wrap gap-1.5 mb-5 font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Interactive UI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Full-Stack Showcase</span>
+              <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-obsidian/10 text-[11px] text-obsidian/80">Cloudflare Pages</span>
+            </div>
+
+            <a
+              href="https://digvijay-portfolio.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-obsidian text-studioWhite text-xs sm:text-sm font-semibold hover:bg-gold hover:text-obsidian transition-colors duration-300"
+            >
+              <span>Visit Live Site &#8599;</span>
             </a>
           </div>
         </article>
@@ -748,7 +825,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 tilt-stage">
-        <!-- Step 01 -->
         <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
           <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">01</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Discovery &amp; Brief</h3>
@@ -757,7 +833,6 @@
           </p>
         </div>
 
-        <!-- Step 02 -->
         <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
           <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">02</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Custom Craft &amp; Build</h3>
@@ -766,7 +841,6 @@
           </p>
         </div>
 
-        <!-- Step 03 -->
         <div class="tilt-card scroll-3d-entry p-7 sm:p-8 rounded-3xl bg-charcoal/85 border border-white/12">
           <span class="tilt-pop font-mono text-3xl font-semibold text-gold block mb-4">03</span>
           <h3 class="font-serif text-2xl text-studioWhite mb-2.5">Live Launch &amp; Weekly Evolution</h3>
@@ -783,7 +857,6 @@
   ====================================================================== -->
   <section id="pricing" class="bg-alabaster text-obsidian py-20 sm:py-28 border-b border-obsidian/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Header & Currency Toggle -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <span class="font-mono text-xs font-semibold tracking-eyebrow uppercase text-obsidian/60 block mb-3">
@@ -793,11 +866,10 @@
             One-Time Builds &amp; Monthly Care Plans.
           </h2>
           <p class="text-sm sm:text-base text-obsidian/70 max-w-xl leading-relaxed">
-            Launch once with zero mandatory retainers—or keep our crew on standby every week for continuous updates, new sections, and priority support.
+            Launch once with no mandatory lock-in—or keep our crew on standby every week for continuous updates, new sections, and priority support.
           </p>
         </div>
 
-        <!-- Currency Switch: INR ₹ vs USD $ -->
         <div class="inline-flex items-center p-1.5 rounded-full bg-studioWhite border border-obsidian/15 self-start lg:self-auto shadow-sm">
           <button
             type="button"
@@ -818,7 +890,6 @@
         </div>
       </div>
 
-      <!-- Billing Mode Switcher: One-Time Builds vs Monthly Care & Growth Plans -->
       <div class="mb-12">
         <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl sm:rounded-full bg-studioWhite border border-obsidian/15 shadow-sm">
           <button
@@ -844,7 +915,6 @@
       <!-- TAB A: ONE-TIME BUILDS (3 CARDS) -->
       <div id="pricingPanelOneTime" class="fade-in grid grid-cols-1 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch tilt-stage">
 
-        <!-- CARD 1: STARTER PRESENCE -->
         <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -890,7 +960,6 @@
           </button>
         </div>
 
-        <!-- CARD 2: BUSINESS GROWTH LANDING PAGE (MOST POPULAR) -->
         <div class="tilt-card relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-8 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
           <div class="tilt-pop absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
             Most Popular
@@ -940,7 +1009,6 @@
           </button>
         </div>
 
-        <!-- CARD 3: SIGNATURE INTERACTIVE PORTFOLIO -->
         <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/12 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -992,7 +1060,6 @@
       <div id="pricingPanelMonthly" class="hidden fade-in">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto tilt-stage">
 
-          <!-- MONTHLY CARD 1: ESSENTIAL CARE PLAN -->
           <div class="tilt-card rounded-3xl bg-studioWhite border border-obsidian/15 p-7 sm:p-9 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -1037,7 +1104,6 @@
             </button>
           </div>
 
-          <!-- MONTHLY CARD 2: DEDICATED GROWTH PARTNER (MOST POPULAR) -->
           <div class="tilt-card relative rounded-3xl bg-obsidian text-studioWhite border-2 border-gold p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-obsidian/15">
             <div class="tilt-pop absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-gold text-obsidian font-mono text-[11px] font-bold uppercase tracking-wider">
               Most Popular
@@ -1114,10 +1180,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Inputs (7 Columns) -->
           <div class="lg:col-span-7 space-y-6">
 
-            <!-- 1. Selected Plan -->
             <div>
               <label class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2.5">
                 1. Selected Plan (One-Time or Monthly)
@@ -1180,7 +1244,6 @@
               </div>
             </div>
 
-            <!-- 2. Client Name & Business / Role -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="briefName" class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2">
@@ -1208,7 +1271,6 @@
               </div>
             </div>
 
-            <!-- 3. Timeline -->
             <div>
               <label class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2.5">
                 4. Timeline
@@ -1241,7 +1303,6 @@
               </div>
             </div>
 
-            <!-- 4. Project Notes -->
             <div>
               <label for="briefNotes" class="font-mono block text-xs font-semibold uppercase tracking-wider text-white/70 mb-2">
                 5. Notes (Optional)
@@ -1257,7 +1318,6 @@
 
           </div>
 
-          <!-- Right Live Preview Box (5 Columns) -->
           <div class="lg:col-span-5 rounded-2xl bg-obsidian border border-white/15 p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -1273,7 +1333,6 @@
             </div>
 
             <div class="mt-6 space-y-3">
-              <!-- WhatsApp CTA -->
               <a
                 id="waBriefLink"
                 href="https://wa.me/919921161734?text=Hi%20Digvijay!"
@@ -1285,7 +1344,6 @@
                 <span aria-hidden="true">&rarr;</span>
               </a>
 
-              <!-- Copy Brief CTA -->
               <button
                 type="button"
                 id="copyBriefBtn"
@@ -1371,18 +1429,13 @@
   </footer>
 
   <!-- =====================================================================
-       9. JAVASCRIPT: 60FPS LITTLE HEROES, THREE.JS PD ARTIFACT, 3D TILT,
-          SCROLL CHOREOGRAPHY, LAYER INSPECTOR & BRIEF BUILDER
+       9. JAVASCRIPT: 60FPS LITTLE HEROES, 3D TILT, SCROLL CHOREOGRAPHY,
+          LAYER INSPECTOR & BRIEF BUILDER
   ====================================================================== -->
   <script>
-    // =====================================================================
-    // CONFIGURATION: Replace '919999999999' with Digvijay's real WhatsApp number
-    // =====================================================================
     const DIGVIJAY_WHATSAPP_NUMBER = '919921161734';
 
-    // =====================================================================
     // 1. MOBILE NAVIGATION
-    // =====================================================================
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuIconOpen = document.getElementById('menuIconOpen');
@@ -1401,9 +1454,7 @@
       menuIconClose.classList.add('hidden');
     }
 
-    // =====================================================================
     // 2. FREE-ROAMING 3D-SHADED "LITTLE HEROES" & TOWER CRANE (60FPS CANVAS)
-    // =====================================================================
     (function initHeroCrewSimulation() {
       const heroSection = document.getElementById('home');
       const canvas = document.getElementById('heroCrewCanvas');
@@ -1584,7 +1635,6 @@
           ctx.restore();
         }
 
-        // Back Leg + Boot
         ctx.save();
         ctx.translate(-2, -16);
         ctx.rotate(-legSwing);
@@ -1595,7 +1645,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Back Arm
         ctx.save();
         ctx.translate(-3, -31);
         if (b.role === 'hauler' && b.carryingCount > 0) {
@@ -1607,7 +1656,6 @@
         }
         ctx.restore();
 
-        // Torso & Gold Safety Harness
         const torsoGrad = ctx.createLinearGradient(-9, -34, 9, -15);
         torsoGrad.addColorStop(0, '#363A45');
         torsoGrad.addColorStop(0.55, '#1E2027');
@@ -1633,7 +1681,6 @@
         ctx.lineTo(4, -19);
         ctx.stroke();
 
-        // Front Leg + Boot
         ctx.save();
         ctx.translate(2, -16);
         ctx.rotate(legSwing);
@@ -1646,7 +1693,6 @@
         ctx.fillRect(3.5, 11.5, 2.5, 2.5);
         ctx.restore();
 
-        // Sphere-Lit Head
         const headGrad = ctx.createRadialGradient(2.5, -42, 1.5, 0, -40, 8);
         headGrad.addColorStop(0, '#F5E4D3');
         headGrad.addColorStop(0.7, '#C9AE96');
@@ -1661,7 +1707,6 @@
         ctx.arc(3.5, -40.8, 1.15, 0, Math.PI * 2);
         ctx.fill();
 
-        // Brushed Gold Hardhat
         const hatGrad = ctx.createLinearGradient(-8, -50, 8, -42);
         hatGrad.addColorStop(0, '#F7E18B');
         hatGrad.addColorStop(0.5, '#D4AF37');
@@ -1677,7 +1722,6 @@
         ctx.roundRect(-8.5, -44.2, 18.5, 2.6, 1.3);
         ctx.fill();
 
-        // Front Arm + Tool
         ctx.save();
         ctx.translate(2.5, -31);
 
@@ -2177,11 +2221,9 @@
       resizeCanvas();
     })();
 
-    // =====================================================================
     // 3. 3D MAGNETIC TILT & BRUSHED-GOLD SPECULAR SHEEN ON CARDS
-    // =====================================================================
     (function init3DMagneticTilt() {
-      const MAX_TILT = 5.5; // Restrained ±5.5deg so cards feel heavy & machined
+      const MAX_TILT = 5.5;
 
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -2207,9 +2249,7 @@
       });
     })();
 
-    // =====================================================================
-    // 6. SCROLL-SCRUBBED 3D ISOMETRIC PERSPECTIVE CHOREOGRAPHY + SMART DOCK
-    // =====================================================================
+    // 4. SCROLL-SCRUBBED 3D ISOMETRIC PERSPECTIVE CHOREOGRAPHY + SMART DOCK
     (function initScrollChoreography() {
       const entries = document.querySelectorAll('.scroll-3d-entry');
       const dock = document.getElementById('floatingDock');
@@ -2219,10 +2259,8 @@
         const vh = window.innerHeight || 800;
 
         entries.forEach((el, idx) => {
-          // Skip overriding transform if user is actively hovering the card
           if (el.matches(':hover')) return;
           const rect = el.getBoundingClientRect();
-          // Progress from 0 (just entering bottom) to 1 (settled into upper-mid viewport)
           const raw = (vh * 0.94 - rect.top) / (vh * 0.42);
           const progress = Math.max(0, Math.min(1, raw));
           const ease = 1 - Math.pow(1 - progress, 3);
@@ -2242,7 +2280,6 @@
           }
         });
 
-        // Auto-hide Floating Dock when Project Brief Builder form is in view
         if (dock && briefSection) {
           const briefRect = briefSection.getBoundingClientRect();
           const hideDock = briefRect.top < vh * 0.65 && briefRect.bottom > 120;
@@ -2257,9 +2294,7 @@
       onScrollFrame();
     })();
 
-    // =====================================================================
-    // 7. SELECTED WORK VISUAL PREVIEW / 3D LAYERS INSPECTOR TOGGLE
-    // =====================================================================
+    // 5. SELECTED WORK VISUAL PREVIEW / 3D LAYERS INSPECTOR TOGGLE
     function switchProjectTab(projectKey, tabName, clickedBtn) {
       const visualEl = document.getElementById(`${projectKey}-visual`);
       const layersEl = document.getElementById(`${projectKey}-layers`);
@@ -2281,9 +2316,7 @@
       clickedBtn.classList.add('bg-gold', 'text-obsidian');
     }
 
-    // =====================================================================
-    // 8. PRICING & RETAINERS TABS + CURRENCY SWITCH
-    // =====================================================================
+    // 6. PRICING & RETAINERS TABS + CURRENCY SWITCH
     function switchPricingTab(mode) {
       const tabOneTime = document.getElementById('tabOneTime');
       const tabMonthly = document.getElementById('tabMonthly');
@@ -2324,9 +2357,7 @@
       });
     }
 
-    // =====================================================================
-    // 9. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER
-    // =====================================================================
+    // 7. INTERACTIVE 30-SECOND PROJECT BRIEF BUILDER
     const briefState = {
       planName: 'Business Growth Landing Page',
       planPrice: '₹14,999 ($220)',
